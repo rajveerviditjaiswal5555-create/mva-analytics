@@ -176,7 +176,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
     camera.lookAt(0, 0, 0)
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.15
@@ -388,6 +388,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
     // Interaction.
     const raycaster = new THREE.Raycaster()
     const pointer = new THREE.Vector2(10, 10)
+    let pointerDirty = true
     let hovered: Body | null = null
     let dragging = false
     let lastX = 0
@@ -397,6 +398,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
       const r = renderer.domElement.getBoundingClientRect()
       pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1
       pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1
+      pointerDirty = true
     }
     const onDown = (e: PointerEvent) => { dragging = true; lastX = e.clientX; renderer.domElement.style.cursor = 'grabbing' }
     const onMove = (e: PointerEvent) => {
@@ -441,6 +443,21 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
     let raf = 0
     let t = 0
     let last = performance.now()
+    let visible = true
+    let running = false
+    const startLoop = () => {
+      if (running) return
+      running = true
+      last = performance.now()
+      raf = requestAnimationFrame(animate)
+    }
+    const viewObserver = new IntersectionObserver(entries => {
+      visible = entries[0]?.isIntersecting ?? true
+      if (visible && !document.hidden) startLoop()
+    }, { threshold: 0 })
+    viewObserver.observe(host)
+    const onVisibility = () => { if (!document.hidden) startLoop() }
+    document.addEventListener('visibilitychange', onVisibility)
     const animate = (now: number) => {
       const dt = Math.min(50, now - last)
       last = now
@@ -463,28 +480,34 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
       glow.material.opacity = 0.72 + Math.sin(t * 0.8) * 0.08
       stars.rotation.y = t * 0.004
 
-      raycaster.setFromCamera(pointer, camera)
-      const hit = raycaster.intersectObjects(pickables, false)[0]
-      const next = hit ? bodies[hit.object.userData.bodyIndex as number] : null
-      if (next !== hovered) {
-        if (hovered) hovered.label.visible = false
-        hovered = next
-        if (hovered) hovered.label.visible = true
-        const tip = tipRef.current
-        if (tip) {
-          tip.innerHTML = hovered ? `<b>${hovered.name}</b><small>${hovered.sub}</small>` : ''
-          tip.classList.toggle('show', !!hovered)
+      if (pointerDirty || dragging) {
+        pointerDirty = false
+        raycaster.setFromCamera(pointer, camera)
+        const hit = raycaster.intersectObjects(pickables, false)[0]
+        const next = hit ? bodies[hit.object.userData.bodyIndex as number] : null
+        if (next !== hovered) {
+          if (hovered) hovered.label.visible = false
+          hovered = next
+          if (hovered) hovered.label.visible = true
+          const tip = tipRef.current
+          if (tip) {
+            tip.innerHTML = hovered ? `<b>${hovered.name}</b><small>${hovered.sub}</small>` : ''
+            tip.classList.toggle('show', !!hovered)
+          }
         }
       }
 
       renderer.render(scene, camera)
-      raf = requestAnimationFrame(animate)
+      if (visible && !document.hidden) raf = requestAnimationFrame(animate)
+      else running = false
     }
-    raf = requestAnimationFrame(animate)
+    startLoop()
 
     return () => {
       cancelAnimationFrame(raf)
       observer.disconnect()
+      viewObserver.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
       canvas.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
