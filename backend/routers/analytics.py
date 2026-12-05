@@ -49,6 +49,12 @@ def countries(request: Request, db: Session = Depends(get_db)):
     return analytics.country_analysis(db, _filters(request))
 
 
+@router.get("/orbit")
+def orbit(request: Request, db: Session = Depends(get_db)):
+    """One request for the home-page 3D visual instead of dozens of filter calls."""
+    return analytics.orbit_data(db, _filters(request))
+
+
 @router.get("/years")
 def years(request: Request, db: Session = Depends(get_db)):
     return analytics.year_analysis(db, _filters(request))

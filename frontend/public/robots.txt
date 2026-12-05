@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mva-analytics.onrender.com/sitemap.xml

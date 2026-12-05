@@ -1,5 +1,5 @@
 import type {
-  AuthUser, CompareReport, CountryInfo, FilterOption, Insight, Overview,
+  AuthUser, CompareReport, CountryInfo, FilterOption, Insight, OrbitData, Overview,
   PerformanceReport, QualityReport, StateInfo, StudentRecord, YearPoint,
 } from './types'
 
@@ -80,6 +80,7 @@ export const api = {
     request<{ total: number; states: StateInfo[] }>(`/api/analytics/states${query(filters)}`),
   countries: (filters: Record<string, string | number | undefined>) =>
     request<{ total: number; countries: CountryInfo[] }>(`/api/analytics/countries${query(filters)}`),
+  orbit: () => request<OrbitData>('/api/analytics/orbit'),
   years: (filters: Record<string, string | number | undefined>) =>
     request<{ years: YearPoint[]; total: number }>(`/api/analytics/years${query(filters)}`),
   cities: (filters: Record<string, string | number | undefined>) =>

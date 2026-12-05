@@ -121,6 +121,11 @@ export interface QualityReport {
   breakdown: Array<{ check: string; issues: number; status: string }>
 }
 
+export interface OrbitData {
+  bodies: Array<{ name: string; sub: string; moons: string[] }>
+  stats: { years: number; students: number; regions: number }
+}
+
 export interface FilterOption {
   years: number[]
   states: string[]

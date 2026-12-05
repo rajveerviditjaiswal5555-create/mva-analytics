@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BarDistribution, GrowthChart } from '../components/Charts'
+import { MiniBars, MiniTrend } from '../components/FastCharts'
 import { useReveal } from '../components/Layout'
 import { api } from '../api'
-import type { Overview } from '../types'
+import { useApp } from '../store'
+import type { OrbitData } from '../types'
 import AnimatedNumber from '../components/AnimatedNumber'
 const OrbitScene3D = lazy(() => import('../components/OrbitScene3D'))
 
@@ -16,41 +17,28 @@ const FEATURES = [
 ]
 
 export default function Landing({ onLogin }: { onLogin: () => void }) {
-  const [ov, setOv] = useState<Overview | null>(null)
-  const [orbitBodies, setOrbitBodies] = useState<Array<{ name: string; sub: string; moons: string[] }>>([])
+  const { overview: ov } = useApp()
+  const [orbit, setOrbit] = useState<OrbitData | null>(null)
+  // Defer the heavy WebGL chunk until the browser is idle so text/stats paint instantly.
+  const [sceneReady, setSceneReady] = useState(false)
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setSceneReady(true), { timeout: 1200 })
+      return () => (window as any).cancelIdleCallback?.(id)
+    }
+    const id = window.setTimeout(() => setSceneReady(true), 300)
+    return () => window.clearTimeout(id)
+  }, [])
   useReveal([ov])
-  useEffect(() => { api.overview({}).then(setOv).catch(() => undefined) }, [])
 
-  // Every state and country in the dataset becomes a planet; real districts/cities become moons.
+  // One request replaces ~26: states/countries plus their districts/cities arrive together.
   useEffect(() => {
     let cancelled = false
-    const load = async () => {
-      const [stateData, countryData] = await Promise.all([api.states({}), api.countries({})])
-      const states = stateData.states || []
-      const countries = countryData.countries || []
-      const list = await Promise.all([
-        ...states.filter(s => s.state !== 'International').map(async s => {
-          let moons: string[] = []
-          try {
-            const options = await api.filterOptions({ state: s.state })
-            moons = (options.districts || []).slice(0, 2).map(String)
-          } catch { /* state still gets a planet */ }
-          return { name: s.state, sub: `${s.students.toLocaleString('en-IN')} students · ${s.percentage}%`, moons }
-        }),
-        ...countries.map(async c => {
-          let moons: string[] = []
-          try {
-            const options = await api.filterOptions({ country: c.country })
-            moons = (options.cities || []).slice(0, 2).map(String)
-          } catch { /* country still gets a planet */ }
-          return { name: c.country, sub: `${c.students.toLocaleString('en-IN')} students · ${c.percentage}%`, moons }
-        }),
-      ])
-      if (!cancelled) setOrbitBodies(list)
-    }
-    load().catch(() => undefined)
+    api.orbit().then(data => { if (!cancelled) setOrbit(data) }).catch(() => undefined)
     return () => { cancelled = true }
   }, [])
+  const orbitBodies = orbit?.bodies ?? []
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
@@ -62,11 +50,11 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
           <div className="brand-title">Macro Vision Academy</div>
         </div>
         <div className="lnav-links">
-          <a onClick={() => scrollTo('about')} style={{ cursor: 'pointer' }}>About</a>
-          <a onClick={() => scrollTo('reach')} style={{ cursor: 'pointer' }}>Student Reach</a>
-          <a onClick={() => scrollTo('growth')} style={{ cursor: 'pointer' }}>Growth</a>
-          <a onClick={() => scrollTo('outlook')} style={{ cursor: 'pointer' }}>Future Outlook</a>
-          <a onClick={() => scrollTo('contact')} style={{ cursor: 'pointer' }}>Contact</a>
+          <button type="button" onClick={() => scrollTo('about')}>About</button>
+          <button type="button" onClick={() => scrollTo('reach')}>Student Reach</button>
+          <button type="button" onClick={() => scrollTo('growth')}>Growth</button>
+          <button type="button" onClick={() => scrollTo('outlook')}>Future Outlook</button>
+          <button type="button" onClick={() => scrollTo('contact')}>Contact</button>
         </div>
         <div className="lnav-actions">
           <button className="btn-ghost" onClick={onLogin}>Admin Login</button>
@@ -74,6 +62,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
         </div>
       </nav>
 
+      <main>
       <header className="hero">
         <div>
           <span className="hero-badge">✦ Burhanpur · Madhya Pradesh · India</span>
@@ -87,20 +76,22 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
             <button className="btn btn-ghost" onClick={() => scrollTo('about')}>Learn about the system</button>
           </div>
           <div className="hero-stats">
-            <div><AnimatedNumber value={ov?.total_students ?? 0} /><small>Records analysed</small></div>
-            <div><AnimatedNumber value={ov?.states_count ?? 0} /><small>States &amp; regions</small></div>
+            <div><AnimatedNumber value={orbit?.stats.students ?? ov?.total_students ?? 0} /><small>Records analysed</small></div>
+            <div><AnimatedNumber value={orbit?.stats.regions ?? ov?.states_count ?? 0} /><small>States &amp; regions</small></div>
             <div><AnimatedNumber value={ov?.countries_count ?? 0} /><small>Countries</small></div>
             <div><AnimatedNumber value={ov?.cities_count ?? 0} /><small>Cities</small></div>
           </div>
         </div>
         <div className="hero-visual">
-          <Suspense fallback={<div className="orbit3d-skeleton" aria-label="Loading 3D visual" />}>
-            <OrbitScene3D onSelect={onLogin} orbitBodies={orbitBodies} stats={{
-              years: ov?.yearly?.length ?? 5,
-              students: ov?.total_students ?? 0,
-              regions: ov?.states_count ?? 0,
-            }} />
-          </Suspense>
+          {sceneReady && orbit ? (
+            <Suspense fallback={<div className="orbit3d-skeleton" role="status" aria-label="Loading 3D visual" />}>
+              <OrbitScene3D onSelect={onLogin} orbitBodies={orbitBodies} stats={{
+                years: orbit.stats.years,
+                students: orbit.stats.students,
+                regions: orbit.stats.regions,
+              }} />
+            </Suspense>
+          ) : <div className="orbit3d-skeleton" role="status" aria-label="Preparing 3D visual" />}
         </div>
       </header>
 
@@ -131,12 +122,12 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
           <div className="reach-panel">
             <h3 className="card-title">Top states by registrations</h3>
             <p className="card-sub">Share of total selected records</p>
-            {ov && <BarDistribution data={ov.top_states} horizontal height={280} max={8} />}
+            {ov && <MiniBars data={ov.top_states} max={8} />}
           </div>
           <div className="reach-panel">
             <h3 className="card-title">Country-wise presence</h3>
             <p className="card-sub">Distribution across represented countries</p>
-            {ov && <BarDistribution data={ov.top_countries} horizontal height={280} max={8} color="#0d9488" />}
+            {ov && <MiniBars data={ov.top_countries} max={8} color="#22d3ee" />}
           </div>
         </div>
       </section>
@@ -146,7 +137,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
         <h2>Registration trend over time</h2>
         <p className="intro">Year-over-year comparison computed as ((current − previous) / previous) × 100.</p>
         <div className="reach-panel reveal" style={{ marginTop: 26 }}>
-          {ov && <GrowthChart data={ov.yearly} height={330} />}
+          {ov && <MiniTrend data={ov.yearly} />}
           <div className="table-wrap" style={{ marginTop: 16 }}>
             <table className="data">
               <thead><tr><th>Year</th><th style={{ textAlign: 'right' }}>Students</th><th style={{ textAlign: 'right' }}>Change</th><th style={{ textAlign: 'right' }}>Growth %</th></tr></thead>
@@ -193,18 +184,20 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
         </div>
       </section>
 
+      </main>
+
       <footer className="footer" id="contact">
         <div className="footer-grid">
           <div>
-            <h4>Macro Vision Academy</h4>
+            <h3>Macro Vision Academy</h3>
             Burhanpur, Madhya Pradesh, India<br />
             Student Entrance Analytics &amp; Forecasting System<br />
-            <span style={{ opacity: .7 }}>Public area shows aggregated statistics only.</span>
+            <span style={{ opacity: .85 }}>Public area shows aggregated statistics only.</span>
           </div>
-          <div><h4>Platform</h4>Dashboard<br />Geographical Analytics<br />Forecasting &amp; Simulation<br />Data Quality</div>
-          <div><h4>Access</h4><button className="btn btn-sm btn-gold" onClick={onLogin}>Administrator Login</button><br /><span style={{ fontSize: 10, opacity: .7, display: 'block', marginTop: 8 }}>Authorised school staff only</span></div>
+          <div><h3>Platform</h3>Dashboard<br />Geographical Analytics<br />Forecasting &amp; Simulation<br />Data Quality</div>
+          <div><h3>Access</h3><button className="btn btn-sm btn-gold" onClick={onLogin}>Administrator Login</button><br /><span style={{ fontSize: 10, opacity: .85, display: 'block', marginTop: 8 }}>Authorised school staff only</span></div>
         </div>
-        <div style={{ textAlign: 'center', marginTop: 28, opacity: .6, fontSize: 11 }}>© {new Date().getFullYear()} Macro Vision Academy · Analytics Platform v1.0</div>
+        <div style={{ textAlign: 'center', marginTop: 28, opacity: .85, fontSize: 11 }}>© {new Date().getFullYear()} Macro Vision Academy · Analytics Platform v1.0</div>
       </footer>
     </div>
   )

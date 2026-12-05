@@ -82,18 +82,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setLoading(true)
     setError('')
     try {
-      const [ov, ins, qual] = await Promise.all([
-        api.overview(filters), api.insights(filters), api.quality(filters),
-      ])
-      setOverview(ov)
-      setInsights(ins.insights)
-      setQuality(qual)
+      // Overview is needed everywhere; insights/quality only on authenticated pages.
+      const needsDetails = Boolean(getToken()) && page !== 'landing' && page !== 'login'
+      const requests: Array<Promise<any>> = [api.overview(filters)]
+      if (needsDetails) requests.push(api.insights(filters), api.quality(filters))
+      const results = await Promise.all(requests)
+      setOverview(results[0])
+      if (needsDetails) {
+        setInsights(results[1].insights)
+        setQuality(results[2])
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load analytics')
     } finally {
       setLoading(false)
     }
-  }, [filters])
+  }, [filters, page])
 
   useEffect(() => {
     api.filterOptions().then(setOptions).catch(() => undefined)

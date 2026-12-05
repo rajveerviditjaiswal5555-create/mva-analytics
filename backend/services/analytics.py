@@ -494,6 +494,43 @@ def filter_options(db: Session, selection: dict[str, Any] | None = None) -> dict
     }
 
 
+def orbit_data(db: Session, filters: dict[str, Any] | None = None) -> dict:
+    """Single payload for the home-page 3D orbit: states/countries and their districts/cities."""
+    rows = fetch_rows(db, filters or {})
+    total = len(rows)
+    by_state: dict[str, list[dict]] = defaultdict(list)
+    by_country: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        if row.get("state"):
+            by_state[row["state"]].append(row)
+        if row.get("country"):
+            by_country[row["country"]].append(row)
+
+    bodies: list[dict] = []
+    for name, items in sorted(by_state.items(), key=lambda kv: -len(kv[1])):
+        if name == "International":
+            continue
+        districts = sorted({r["district"] for r in items if r.get("district")})
+        bodies.append({
+            "name": name,
+            "sub": f"{len(items):,} students · {_pct(len(items), total)}%",
+            "moons": districts[:2],
+        })
+    for name, items in sorted(by_country.items(), key=lambda kv: -len(kv[1])):
+        cities = sorted({r["city"] for r in items if r.get("city")})
+        bodies.append({
+            "name": name,
+            "sub": f"{len(items):,} students · {_pct(len(items), total)}%",
+            "moons": cities[:2],
+        })
+
+    years = sorted({r["year"] for r in rows if r.get("year") is not None})
+    return {
+        "bodies": bodies,
+        "stats": {"years": len(years), "students": total, "regions": len(by_state) - ("International" in by_state)},
+    }
+
+
 def performance_analysis(db: Session, filters: dict[str, Any] | None = None) -> dict:
     """Score distribution and performance breakdowns, all derived from the data."""
     rows = fetch_rows(db, filters)

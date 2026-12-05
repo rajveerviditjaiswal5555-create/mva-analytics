@@ -498,7 +498,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
 
   return (
     <div className="orbit3d">
-      <div className="orbit3d-host" ref={hostRef} aria-label="Interactive 3D student-origin universe" />
+      <div className="orbit3d-host" ref={hostRef} role="img" aria-label="Interactive 3D student-origin universe" />
       <div className="orbit3d-tip" ref={tipRef} />
       <div className="orbit3d-caption">
         <span><b>{stats.years}</b> years</span>

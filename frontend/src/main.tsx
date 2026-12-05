@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { lazy, Suspense, useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import { AppProvider, useApp } from './store'
 import Layout from './components/Layout'
@@ -12,15 +12,15 @@ import Motion from './components/Motion'
 document.documentElement.setAttribute('data-theme', localStorage.getItem('mva_theme') === 'light' ? 'light' : 'dark')
 import Landing from './pages/Landing'
 import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
-import Geography from './pages/Geography'
-import Years from './pages/Years'
-import Performance from './pages/Performance'
-import ForecastPage from './pages/Forecast'
-import Simulator from './pages/Simulator'
-import StudentsPage from './pages/Students'
-import Quality from './pages/Quality'
-import Admin from './pages/Admin'
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Geography = lazy(() => import('./pages/Geography'))
+const Years = lazy(() => import('./pages/Years'))
+const Performance = lazy(() => import('./pages/Performance'))
+const ForecastPage = lazy(() => import('./pages/Forecast'))
+const Simulator = lazy(() => import('./pages/Simulator'))
+const StudentsPage = lazy(() => import('./pages/Students'))
+const Quality = lazy(() => import('./pages/Quality'))
+const Admin = lazy(() => import('./pages/Admin'))
 import { api } from './api'
 import type { Page } from './types'
 import './styles.css'
@@ -73,7 +73,9 @@ function Router() {
   return (
     <Layout page={page} onNavigate={navigate} user={user} isDemo={!!overview?.is_demo}
       onLogout={() => { setUser(null); navigate('login') }} title={META[page].title} subtitle={META[page].subtitle} busy={loading || fetchBusy}>
-      {loading && !overview ? <LoadingSkeleton /> : content}
+      <Suspense fallback={<div className="loading"><div className="spinner" />Loading page…</div>}>
+        {loading && !overview ? <LoadingSkeleton /> : content}
+      </Suspense>
     </Layout>
   )
 }
