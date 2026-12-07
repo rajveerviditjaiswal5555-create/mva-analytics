@@ -79,19 +79,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const refresh = useCallback(async () => {
+    // Public pages get everything they need from the single /orbit request.
+    if (page === 'landing' || page === 'login') return
     setLoading(true)
     setError('')
     try {
-      // Overview is needed everywhere; insights/quality only on authenticated pages.
-      const needsDetails = Boolean(getToken()) && page !== 'landing' && page !== 'login'
-      const requests: Array<Promise<any>> = [api.overview(filters)]
-      if (needsDetails) requests.push(api.insights(filters), api.quality(filters))
-      const results = await Promise.all(requests)
-      setOverview(results[0])
-      if (needsDetails) {
-        setInsights(results[1].insights)
-        setQuality(results[2])
-      }
+      const [ov, ins, qual] = await Promise.all([
+        api.overview(filters), api.insights(filters), api.quality(filters),
+      ])
+      setOverview(ov)
+      setInsights(ins.insights)
+      setQuality(qual)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load analytics')
     } finally {
@@ -99,8 +97,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [filters, page])
 
+  // Filter options are only used by the authenticated filter bar.
   useEffect(() => {
+    if (page === 'landing' || page === 'login' || options) return
     api.filterOptions().then(setOptions).catch(() => undefined)
+  }, [page, options])
+
+  useEffect(() => {
     if (getToken()) {
       api.me()
         .then(res => { if (res.authenticated && res.user) setUser(res.user) })

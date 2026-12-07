@@ -440,6 +440,8 @@ table.data td.num { text-align: right; }
 .hero-mini i { flex: 1; background: linear-gradient(180deg, var(--accent), rgba(13, 153, 255, .08)); border-radius: 3px 3px 0 0; display: block; animation: barRise 1s cubic-bezier(.2, .8, .2, 1) both; transform-origin: bottom; }
 .hero-footnote { font-size: 10px; color: var(--ink-400); margin-top: 12px; }
 .landing-section { padding: 72px clamp(20px, 5vw, 72px); max-width: 1400px; margin: 0 auto; }
+/* Skip layout/paint work for landing sections below the fold. */
+.landing-section { content-visibility: auto; contain-intrinsic-size: auto 520px; }
 .landing-section.alt { background: var(--surface-soft); max-width: none; }
 .landing-section.alt > * { max-width: 1400px; margin-left: auto; margin-right: auto; }
 .section-kicker { color: var(--accent); font-size: 10.5px; letter-spacing: 1.1px; text-transform: uppercase; font-weight: 650; }

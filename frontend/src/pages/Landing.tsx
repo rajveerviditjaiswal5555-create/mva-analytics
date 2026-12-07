@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { MiniBars, MiniTrend } from '../components/FastCharts'
 import { useReveal } from '../components/Layout'
 import { api } from '../api'
-import { useApp } from '../store'
 import type { OrbitData } from '../types'
 import AnimatedNumber from '../components/AnimatedNumber'
 const OrbitScene3D = lazy(() => import('../components/OrbitScene3D'))
@@ -17,8 +16,9 @@ const FEATURES = [
 ]
 
 export default function Landing({ onLogin }: { onLogin: () => void }) {
-  const { overview: ov } = useApp()
   const [orbit, setOrbit] = useState<OrbitData | null>(null)
+  // One payload feeds both the 3D scene and every section below it.
+  const ov = orbit
   // Defer the heavy WebGL chunk until the browser is idle so text/stats paint instantly.
   const [sceneReady, setSceneReady] = useState(false)
   useEffect(() => {
@@ -76,10 +76,10 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
             <button className="btn btn-ghost" onClick={() => scrollTo('about')}>Learn about the system</button>
           </div>
           <div className="hero-stats">
-            <div><AnimatedNumber value={orbit?.stats.students ?? ov?.total_students ?? 0} /><small>Records analysed</small></div>
-            <div><AnimatedNumber value={orbit?.stats.regions ?? ov?.states_count ?? 0} /><small>States &amp; regions</small></div>
-            <div><AnimatedNumber value={ov?.countries_count ?? 0} /><small>Countries</small></div>
-            <div><AnimatedNumber value={ov?.cities_count ?? 0} /><small>Cities</small></div>
+            <div><AnimatedNumber value={orbit?.stats.students ?? 0} /><small>Records analysed</small></div>
+            <div><AnimatedNumber value={orbit?.stats.regions ?? 0} /><small>States &amp; regions</small></div>
+            <div><AnimatedNumber value={orbit?.stats.countries ?? 0} /><small>Countries</small></div>
+            <div><AnimatedNumber value={orbit?.stats.cities ?? 0} /><small>Cities</small></div>
           </div>
         </div>
         <div className="hero-visual">

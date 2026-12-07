@@ -524,10 +524,24 @@ def orbit_data(db: Session, filters: dict[str, Any] | None = None) -> dict:
             "moons": cities[:2],
         })
 
-    years = sorted({r["year"] for r in rows if r.get("year") is not None})
+    # Everything the public landing page needs, from the same row scan — no second API call.
+    series = _year_series(rows)
+    fy = [s["year"] for s in series]
+    fc = [s["students"] for s in series]
     return {
         "bodies": bodies,
-        "stats": {"years": len(years), "students": total, "regions": len(by_state) - ("International" in by_state)},
+        "stats": {
+            "years": len(fy),
+            "students": total,
+            "regions": len(by_state) - ("International" in by_state),
+            "countries": len(by_country),
+            "cities": len({r["city"] for r in rows if r.get("city")}),
+        },
+        "yearly": series,
+        "top_states": _ranking(rows, "state", total)[:8],
+        "top_countries": _ranking(rows, "country", total)[:8],
+        "forecast": forecast(fy, fc, horizon=10) if len(fc) >= 2 else {},
+        "is_demo": data_mode(db) == "demo" or any(r["is_synthetic"] for r in rows),
     }
 
 

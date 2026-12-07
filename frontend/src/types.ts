@@ -123,7 +123,12 @@ export interface QualityReport {
 
 export interface OrbitData {
   bodies: Array<{ name: string; sub: string; moons: string[] }>
-  stats: { years: number; students: number; regions: number }
+  stats: { years: number; students: number; regions: number; countries: number; cities: number }
+  yearly: YearPoint[]
+  top_states: NamedStat[]
+  top_countries: NamedStat[]
+  forecast: Overview['forecast']
+  is_demo: boolean
 }
 
 export interface FilterOption {
