@@ -23,7 +23,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   setPending(1)
   const token = getToken()
   const headers: Record<string, string> = { ...(options.headers as Record<string, string> || {}) }
-  if (!(options.body instanceof FormData)) headers['Content-Type'] = 'application/json'
+  if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json'
   if (token) headers.Authorization = `Bearer ${token}`
   try {
     const response = await fetch(path, { ...options, headers })

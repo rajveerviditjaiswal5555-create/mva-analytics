@@ -180,6 +180,11 @@ def _distribution(rows: list[dict], key: str) -> list[dict]:
 
 
 def overview(db: Session, filters: dict[str, Any] | None = None) -> dict:
+    # Aggregation + forecast back-test are CPU-heavy; the row cache alone is not enough.
+    cache_key = "overview:" + json.dumps(filters or {}, sort_keys=True, default=str)
+    cached = cache_get(cache_key)
+    if cached is not None:
+        return cached
     rows = fetch_rows(db, filters)
     total = len(rows)
     series = _year_series(rows)
@@ -211,7 +216,7 @@ def overview(db: Session, filters: dict[str, Any] | None = None) -> dict:
 
     admitted = sum(1 for r in rows if r["admission_status"] == "Admitted")
 
-    return {
+    result = {
         "data_mode": data_mode(db),
         "is_demo": data_mode(db) == "demo" or any(r["is_synthetic"] for r in rows),
         "total_students": total,
@@ -247,6 +252,8 @@ def overview(db: Session, filters: dict[str, Any] | None = None) -> dict:
         "forecast": fc,
         "active_filters": filters or {},
     }
+    cache_set(cache_key, result, ttl_seconds=30)
+    return result
 
 
 def state_analysis(db: Session, filters: dict[str, Any] | None = None) -> dict:
@@ -496,6 +503,10 @@ def filter_options(db: Session, selection: dict[str, Any] | None = None) -> dict
 
 def orbit_data(db: Session, filters: dict[str, Any] | None = None) -> dict:
     """Single payload for the home-page 3D orbit: states/countries and their districts/cities."""
+    cache_key = "orbit:" + json.dumps(filters or {}, sort_keys=True, default=str)
+    cached = cache_get(cache_key)
+    if cached is not None:
+        return cached
     rows = fetch_rows(db, filters or {})
     total = len(rows)
     by_state: dict[str, list[dict]] = defaultdict(list)
@@ -528,7 +539,7 @@ def orbit_data(db: Session, filters: dict[str, Any] | None = None) -> dict:
     series = _year_series(rows)
     fy = [s["year"] for s in series]
     fc = [s["students"] for s in series]
-    return {
+    result = {
         "bodies": bodies,
         "stats": {
             "years": len(fy),
@@ -543,6 +554,8 @@ def orbit_data(db: Session, filters: dict[str, Any] | None = None) -> dict:
         "forecast": forecast(fy, fc, horizon=10) if len(fc) >= 2 else {},
         "is_demo": data_mode(db) == "demo" or any(r["is_synthetic"] for r in rows),
     }
+    cache_set(cache_key, result, ttl_seconds=60)
+    return result
 
 
 def performance_analysis(db: Session, filters: dict[str, Any] | None = None) -> dict:
