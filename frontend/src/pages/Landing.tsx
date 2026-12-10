@@ -46,6 +46,47 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
   }, [])
   const orbitBodies = orbit?.bodies ?? []
 
+  // JavaScript letter-stagger reveal for the hero's copper-gradient word.
+  useEffect(() => {
+    const em = document.querySelector<HTMLElement>('.rm-hero h1 em')
+    if (!em || em.dataset.split) return
+    em.dataset.split = '1'
+    const text = em.textContent || ''
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    em.textContent = ''
+    ;[...text].forEach((ch, i) => {
+      const s = document.createElement('span')
+      s.textContent = ch
+      s.style.display = 'inline-block'
+      s.style.opacity = '0'
+      s.style.transform = 'translateY(16px)'
+      s.style.transition = `opacity .55s ease ${0.3 + i * 0.05}s, transform .55s cubic-bezier(.2,.8,.2,1) ${0.3 + i * 0.05}s`
+      em.appendChild(s)
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        s.style.opacity = '1'; s.style.transform = 'translateY(0)'
+      }))
+    })
+  }, [])
+
+  // JavaScript scroll-progress bar (copper) pinned to the top of the landing page.
+  useEffect(() => {
+    const bar = document.querySelector<HTMLElement>('.rm-progress')
+    if (!bar) return
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`
+        ticking = false
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   // JavaScript parallax: copper particle layer drifts slower than scroll.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -120,6 +161,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
   return (
     <div className="rm">
       <div className="rm-glow" ref={glowRef} aria-hidden="true" />
+      <div className="rm-progress" aria-hidden="true" />
       <nav className="rm-nav">
         <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={150} height={56} />
         <div className="rm-links">
