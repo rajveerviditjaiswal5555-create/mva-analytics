@@ -19,7 +19,7 @@ const GALLERY = [
   { src: '/images/smart-class.webp', title: 'Smart Classrooms', sub: 'Digital learning in every lesson' },
   { src: '/images/mun.webp', title: 'MUN & Leadership', sub: 'Student parliament and debate' },
   { src: '/images/building-front.webp', title: 'The Main Campus', sub: 'Burhanpur, Madhya Pradesh' },
-  { src: '/images/kids-running.webp', title: 'Sport & Energy', sub: 'Play, fitness and joy' },
+  { src: '/images/comp-lab.webp', title: 'Computer Labs', sub: 'Modern workstations for every learner' },
 ]
 
 export default function Landing({ onLogin }: { onLogin: () => void }) {

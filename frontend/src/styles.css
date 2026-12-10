@@ -1206,6 +1206,7 @@ table.data td.num { text-align: right; }
 .rm-login-card .sub { color: var(--ink-500); font-size: 13px; margin: 0 0 24px; }
 
 @media (max-width: 1024px) {
+  .rm-links { display: none; }
   .rm-about, .rm-panels { grid-template-columns: 1fr; }
   .rm-footer-grid { grid-template-columns: 1fr; }
   .rm-collage .rm-img-sub { right: 8px; bottom: -14px; }
