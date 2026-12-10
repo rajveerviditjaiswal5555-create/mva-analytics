@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { MiniBars, MiniTrend } from '../components/FastCharts'
 import { useReveal } from '../components/Layout'
 import { api } from '../api'
@@ -95,8 +95,29 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
+  const glowRef = useRef<HTMLDivElement>(null)
+
+  // JavaScript cursor glow: a soft copper light that follows the pointer.
+  useEffect(() => {
+    const el = glowRef.current
+    if (!el || window.matchMedia('(hover: none)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.display = 'none'; return }
+    let tx = window.innerWidth / 2, ty = window.innerHeight / 3
+    let x = tx, y = ty, raf = 0
+    const onMove = (e: PointerEvent) => { tx = e.clientX; ty = e.clientY }
+    const loop = () => {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08
+      el.style.transform = `translate(${x - 260}px, ${y - 260}px)`
+      raf = requestAnimationFrame(loop)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    raf = requestAnimationFrame(loop)
+    return () => { window.removeEventListener('pointermove', onMove); cancelAnimationFrame(raf) }
+  }, [])
+
   return (
     <div className="rm">
+      <div className="rm-glow" ref={glowRef} aria-hidden="true" />
       <nav className="rm-nav">
         <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={150} height={56} />
         <div className="rm-links">
@@ -137,10 +158,11 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
         </header>
 
         <div className="rm-strip" aria-label="Academy highlights">
-          <span><i>✦</i>CBSE Residential School</span>
-          <span><i>✦</i>25 Years of Excellence</span>
-          <span><i>✦</i>Burhanpur, Madhya Pradesh</span>
-          <span><i>✦</i>Data-Driven Decisions</span>
+          <div className="rm-marquee">
+            {['CBSE Residential School', '25 Years of Excellence', 'Burhanpur, Madhya Pradesh', 'Data-Driven Decisions', 'Science · Sport · Spirit'].concat(['CBSE Residential School', '25 Years of Excellence', 'Burhanpur, Madhya Pradesh', 'Data-Driven Decisions', 'Science · Sport · Spirit']).map((item, i) => (
+              <span key={i} aria-hidden={i >= 5}><i>✦</i>{item}</span>
+            ))}
+          </div>
         </div>
 
         <section className="rm-section reveal" id="about">

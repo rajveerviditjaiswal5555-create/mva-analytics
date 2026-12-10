@@ -1098,7 +1098,12 @@ table.data td.num { text-align: right; }
 .rm-stat { padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px); }
 .rm-stat b { display: block; font-family: var(--display); font-size: 30px; font-weight: 700; color: #fff; line-height: 1.1; }
 .rm-stat small { display: block; margin-top: 5px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #CBB59C; }
-.rm-strip { background: linear-gradient(90deg, #B87333, #8C4A2F 45%, #2A1A10); color: #eaf3fb; padding: 16px clamp(18px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.rm-strip { background: linear-gradient(90deg, #B87333, #8C4A2F 45%, #2A1A10); color: #FBF3EC; padding: 15px 0; overflow: hidden; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.rm-marquee { display: flex; gap: 38px; width: max-content; white-space: nowrap; animation: rmMarquee 30s linear infinite; }
+.rm-strip:hover .rm-marquee { animation-play-state: paused; }
+@keyframes rmMarquee { to { transform: translateX(-50%); } }
+.rm-glow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; z-index: 3; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(227,154,99,.17) 0%, rgba(184,115,51,.08) 38%, transparent 68%); mix-blend-mode: screen; }
+@media (hover: none) { .rm-glow { display: none; } }
 .rm-strip span i { font-style: normal; color: #EBC49A; margin-right: 7px; }
 .rm-section { padding: 88px clamp(20px, 4.5vw, 56px); max-width: 1280px; margin: 0 auto; content-visibility: auto; contain-intrinsic-size: auto 560px; }
 .rm-kicker { display: flex; align-items: center; gap: 12px; color: #E39A63; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
