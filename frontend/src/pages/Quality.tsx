@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useApp } from '../store'
 import Filters from '../components/Filters'
 import AnimatedNumber from '../components/AnimatedNumber'
@@ -8,6 +9,20 @@ export default function QualityPage() {
   const q = quality
   const score = q?.score ?? 0
   const color = score >= 95 ? 'var(--green)' : score >= 85 ? 'var(--amber)' : 'var(--red)'
+
+  // JavaScript count-up drives the ring fill in sync with the number.
+  const [shown, setShown] = useState(0)
+  useEffect(() => {
+    let raf = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / 1000)
+      setShown(score * (1 - Math.pow(1 - p, 3)))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [score])
 
   return (
     <>
@@ -25,8 +40,7 @@ export default function QualityPage() {
               <svg viewBox="0 0 120 120" style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
                 <circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface-tint)" strokeWidth="11" />
                 <circle cx="60" cy="60" r="52" fill="none" stroke={color} strokeWidth="11" strokeLinecap="round"
-                  strokeDasharray={`${(score / 100) * 326.7} 326.7`}
-                  style={{ transition: 'stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)' }} />
+                  strokeDasharray={`${(shown / 100) * 326.7} 326.7`} />
               </svg>
               <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', flexDirection: 'column' }}>
                 <div style={{ fontSize: 32, fontWeight: 700, color }}><AnimatedNumber value={score} suffix="%" /></div>
