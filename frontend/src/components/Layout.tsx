@@ -80,7 +80,7 @@ export function useReveal(deps: unknown[] = []) {
 
 export default function Layout({ page, onNavigate, user, onLogout, isDemo, title, subtitle, busy, children }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [dark, setDark] = useState(() => localStorage.getItem('mva_theme') === 'dark')
+  const [dark] = useState(() => true) // Single colour mode: always the rich navy theme
   const [query, setQuery] = useState('')
   const searchRef = useRef<HTMLInputElement>(null)
   useReveal([])
@@ -171,7 +171,6 @@ export default function Layout({ page, onNavigate, user, onLogout, isDemo, title
           <div className="topbar-right">
             {isDemo && <button className="demo-pill" title="Synthetic demonstration records — not actual Macro Vision Academy students" onClick={() => navigate('admin')}>DEMO DATA</button>}
             <span className="live-badge"><i className="pulse-dot" /> Live</span>
-            <button className="icon-btn" onClick={() => setDark(!dark)} title="Toggle theme" aria-label="Toggle theme"><Icon name={dark ? 'sun' : 'moon'} size={14} /></button>
             <button className="icon-btn" onClick={() => navigate('landing')} title="Public website" aria-label="Public website"><Icon name="globe" size={14} /></button>
             <div className="user-chip">
               <div className="avatar">{(user?.full_name || 'G').slice(0, 1).toUpperCase()}</div>

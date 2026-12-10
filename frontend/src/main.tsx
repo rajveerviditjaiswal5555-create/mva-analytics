@@ -9,7 +9,7 @@ import Assistant from './components/Assistant'
 import Backdrop from './components/Backdrop'
 import Motion from './components/Motion'
 
-document.documentElement.setAttribute('data-theme', localStorage.getItem('mva_theme') === 'dark' ? 'dark' : 'light')
+document.documentElement.setAttribute('data-theme', 'dark') // Single colour mode
 import Landing from './pages/Landing'
 import Login from './pages/Login'
 const Dashboard = lazy(() => import('./pages/Dashboard'))
@@ -44,7 +44,7 @@ function Router() {
 
   useEffect(() => {
     document.title = `${META[page].title ? META[page].title + ' | ' : ''}Macro Vision Academy`
-    document.documentElement.setAttribute('data-theme', localStorage.getItem('mva_theme') === 'dark' ? 'dark' : 'light')
+    document.documentElement.setAttribute('data-theme', 'dark') // Single colour mode
   }, [page])
 
   if (page === 'landing') return <Landing onLogin={() => navigate(user ? 'dashboard' : 'login')} />

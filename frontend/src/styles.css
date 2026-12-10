@@ -1116,12 +1116,12 @@ table.data td.num { text-align: right; }
 .rm-card figcaption b { display: block; font-family: var(--display); font-size: 19px; font-weight: 700; }
 .rm-card figcaption small { color: #bcd3e8; font-size: 12px; }
 .rm-dark { background: radial-gradient(ellipse 90% 60% at 50% -10%, #103457 0%, #081e36 55%, #050f1f 100%); color: #fff; }
-.rm-dark .rm-title { color: #fff; }
+.rm-dark .rm-title { background: linear-gradient(92deg, #ffffff 20%, #9fd3ff 55%, #ffb81c 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .rm-dark .rm-intro { color: #a9bed6; }
 .rm-dark .rm-kicker { color: #ffb81c; }
 .rm-orbit-wrap { position: relative; max-width: 1020px; margin: 26px auto 0; height: 560px; }
 .rm-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
-.rm-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-sm); }
+.rm-panel { border: 1px solid transparent; border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-md); background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(120deg, rgba(0,113,188,.65), rgba(245,130,32,.65), rgba(255,184,28,.65)) border-box; }
 .rm-panel h3 { font-family: var(--display); font-size: 21px; margin: 0 0 4px; color: var(--ink-900); }
 .rm-panel .card-sub { color: var(--ink-500); font-size: 12.5px; margin: 0 0 14px; }
 .rm-outlook { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 32px; }
@@ -1145,6 +1145,11 @@ table.data td.num { text-align: right; }
 .rm-foot-link:hover { color: #ffb81c; }
 .rm-copy { max-width: 1280px; margin: 38px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.08); text-align: center; font-size: 12px; color: #7e97b2; }
 .rm-table-title { font-family: var(--display); font-size: 21px; color: var(--ink-900); margin: 0 0 6px; }
+
+/* Single colour mode (always dark navy): keep kickers/labels readable + add ambient colour */
+.rm-kicker, .rm-outlook-card .rm-o-label { color: #ffb81c; }
+.rm-section { background-image: radial-gradient(ellipse 55% 40% at 95% 0%, rgba(0,113,188,.14), transparent 60%), radial-gradient(ellipse 45% 35% at 0% 100%, rgba(245,130,32,.10), transparent 60%); }
+.rm-dark .rm-section { background-image: none; }
 
 /* --- App surfaces follow the theme (replace legacy hardcoded dark cards) --- */
 .or-mode .card, .or-mode .kpi, .or-mode .filter-bar, .or-mode .stat-strip, .or-mode .insight { background: var(--surface); border-color: var(--line); }
