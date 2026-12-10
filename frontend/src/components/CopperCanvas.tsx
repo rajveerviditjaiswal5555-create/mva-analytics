@@ -104,10 +104,17 @@ export default function CopperCanvas() {
     document.addEventListener('visibilitychange', onVis)
 
     resize()
-    start()
+    // Start on idle so first paint (text/stats) is never blocked by the canvas.
+    const win = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
+    let idleId = 0
+    let idleIsTimer = false
+    if (win.requestIdleCallback) idleId = win.requestIdleCallback(() => start(), { timeout: 900 })
+    else { idleIsTimer = true; idleId = window.setTimeout(() => start(), 250) }
 
     return () => {
       cancelAnimationFrame(raf)
+      if (idleIsTimer) window.clearTimeout(idleId)
+      else win.cancelIdleCallback?.(idleId)
       io.disconnect(); ro.disconnect()
       window.removeEventListener('pointermove', onMove)
       canvas.parentElement?.removeEventListener('pointerleave', onLeave)
