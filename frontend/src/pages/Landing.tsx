@@ -18,7 +18,7 @@ const GALLERY = [
   { src: '/images/science-lab.webp', title: 'Science in Action', sub: 'Hands-on learning in our laboratories' },
   { src: '/images/robotics.webp', title: 'Robotics & Innovation', sub: 'Building the future, one robot at a time' },
   { src: '/images/art-class.webp', title: 'Art & Creativity', sub: 'Sketching and self-expression' },
-  { src: '/images/mun.webp', title: 'MUN & Leadership', sub: 'Student parliament and debate' },
+  { src: '/images/physics-lab.webp', title: 'Physics in Action', sub: 'Learning by doing, with our mentors' },
   { src: '/images/building-front.webp', title: 'The Main Campus', sub: 'Burhanpur, Madhya Pradesh' },
   { src: '/images/comp-lab.webp', title: 'Computer Labs', sub: 'Modern workstations for every learner' },
 ]
