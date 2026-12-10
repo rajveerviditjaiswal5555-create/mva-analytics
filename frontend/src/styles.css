@@ -1190,6 +1190,16 @@ table.data td.num { text-align: right; }
 .or-mode .overview-head h1::after, .or-mode .section-head h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 58px; height: 4px; border-radius: 3px; background: linear-gradient(90deg, #0071bc, #f58220, #ffb81c); }
 .or-mode .kh-badge { background: linear-gradient(135deg, #0071bc, #f58220); }
 
+/* --- Wow round 2: serif page titles + tactile micro-interactions --- */
+.or-mode .content h1, .or-mode .content h2 { font-family: var(--display); letter-spacing: -.005em; }
+.or-mode .kpi { transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s; }
+.or-mode .kpi:hover { transform: translateY(-3px); }
+.or-mode .card { transition: border-color .25s, box-shadow .25s; }
+.or-mode .btn { transition: transform .15s, border-color .2s, background .2s, box-shadow .2s; }
+.or-mode .btn:active { transform: scale(.98); }
+.or-mode .tab { transition: background .2s, color .2s, border-color .2s, transform .15s; }
+.or-mode .tab:active { transform: scale(.97); }
+
 /* ============ LOGIN (rm-login) ============ */
 .rm-login { min-height: 100vh; display: grid; grid-template-columns: 1.15fr 1fr; }
 .rm-login-photo { position: relative; background: url('/images/building-front.webp') center / cover no-repeat #081e36; min-height: 320px; }
