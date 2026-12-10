@@ -80,7 +80,7 @@ export function useReveal(deps: unknown[] = []) {
 
 export default function Layout({ page, onNavigate, user, onLogout, isDemo, title, subtitle, busy, children }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [dark, setDark] = useState(() => localStorage.getItem('mva_theme') !== 'light')
+  const [dark, setDark] = useState(() => localStorage.getItem('mva_theme') === 'dark')
   const [query, setQuery] = useState('')
   const searchRef = useRef<HTMLInputElement>(null)
   useReveal([])
@@ -115,11 +115,7 @@ export default function Layout({ page, onNavigate, user, onLogout, isDemo, title
     <div className="app-shell or-mode">
       <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
-          <div className="brand-crest">M</div>
-          <div>
-            <div className="brand-title">Macro Vision</div>
-            <div className="brand-sub">Academy · Analytics</div>
-          </div>
+          <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={140} height={52} />
         </div>
 
         <div className="sidebar-search">

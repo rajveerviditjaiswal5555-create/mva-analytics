@@ -119,7 +119,7 @@ export default function IndiaMap({ data, height = 460 }: Props) {
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 10, color: 'var(--ink-500)', marginTop: 4 }}>
         <span>Low</span>
-        <div style={{ flex: 1, height: 7, borderRadius: 4, background: 'linear-gradient(90deg, rgba(37,99,235,.16), #2563eb)' }} />
+        <div style={{ flex: 1, height: 7, borderRadius: 4, background: 'linear-gradient(90deg, rgba(0,113,188,.16) 0%, #0071bc 55%, #f58220 100%)' }} />
         <span>High</span>
         <span style={{ marginLeft: 8 }}>Grey = no data in selection</span>
       </div>
