@@ -94,7 +94,7 @@ export default function Performance() {
         </div>
         <div className="card">
           <h3 className="card-title">Referral Source</h3>
-          <BarDistribution data={report.source_performance.map(x => ({ name: x.source_referral, students: x.students, percentage: x.average_score }))} horizontal height={250} color="#0071bc" max={8} />
+          <BarDistribution data={report.source_performance.map(x => ({ name: x.source_referral, students: x.students, percentage: x.average_score }))} horizontal height={250} color="#B87333" max={8} />
         </div>
       </div>
 

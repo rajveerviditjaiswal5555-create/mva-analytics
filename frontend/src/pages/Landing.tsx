@@ -4,6 +4,7 @@ import { useReveal } from '../components/Layout'
 import { api } from '../api'
 import type { OrbitData } from '../types'
 import AnimatedNumber from '../components/AnimatedNumber'
+import CopperCanvas from '../components/CopperCanvas'
 const OrbitScene3D = lazy(() => import('../components/OrbitScene3D'))
 
 const CHECKS = [
@@ -45,6 +46,53 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
   }, [])
   const orbitBodies = orbit?.bodies ?? []
 
+  // JavaScript parallax: copper particle layer drifts slower than scroll.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        const c = document.querySelector<HTMLElement>('.copper-canvas')
+        if (c && window.scrollY < window.innerHeight) {
+          c.style.transform = `translateY(${window.scrollY * 0.18}px)`
+        }
+        ticking = false
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // JavaScript tilt interaction on gallery cards (mouse-follow 3D).
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const cards = [...document.querySelectorAll<HTMLElement>('.rm-card')]
+    const cleanups: Array<() => void> = []
+    cards.forEach(card => {
+      const onMove = (e: MouseEvent) => {
+        const r = card.getBoundingClientRect()
+        const px = (e.clientX - r.left) / r.width - 0.5
+        const py = (e.clientY - r.top) / r.height - 0.5
+        card.style.transition = 'transform .12s ease-out'
+        card.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg) scale(1.02)`
+      }
+      const onLeave = () => {
+        card.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1)'
+        card.style.transform = ''
+      }
+      card.addEventListener('mousemove', onMove)
+      card.addEventListener('mouseleave', onLeave)
+      cleanups.push(() => {
+        card.removeEventListener('mousemove', onMove)
+        card.removeEventListener('mouseleave', onLeave)
+      })
+    })
+    return () => cleanups.forEach(fn => fn())
+  }, [])
+
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
@@ -67,6 +115,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
 
       <main>
         <header className="rm-hero">
+          <CopperCanvas />
           <div className="rm-hero-in">
             <span className="rm-badge">✦ Burhanpur · Madhya Pradesh · India</span>
             <h1>Where Ambition Meets <em>Achievement</em></h1>
@@ -163,7 +212,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
             <div className="rm-panel">
               <h3>Country-wise presence</h3>
               <p className="card-sub">Distribution across represented countries</p>
-              {orbit && <MiniBars data={orbit.top_countries} max={8} color="#f58220" />}
+              {orbit && <MiniBars data={orbit.top_countries} max={8} color="#E39A63" />}
             </div>
           </div>
         </section>

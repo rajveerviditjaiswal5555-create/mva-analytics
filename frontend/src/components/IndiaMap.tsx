@@ -75,7 +75,7 @@ export default function IndiaMap({ data, height = 460 }: Props) {
       students: value?.students ?? 0,
       percentage: value?.percentage,
       hasData: !!value,
-      fill: !value ? 'var(--surface-tint)' : `rgba(37, 99, 235, ${0.16 + ratio * 0.84})`,
+      fill: !value ? 'var(--surface-tint)' : `rgba(184, 115, 51, ${0.16 + ratio * 0.84})`,
     }
   }), [features, values, max])
 
@@ -119,7 +119,7 @@ export default function IndiaMap({ data, height = 460 }: Props) {
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 10, color: 'var(--ink-500)', marginTop: 4 }}>
         <span>Low</span>
-        <div style={{ flex: 1, height: 7, borderRadius: 4, background: 'linear-gradient(90deg, rgba(0,113,188,.16) 0%, #0071bc 55%, #f58220 100%)' }} />
+        <div style={{ flex: 1, height: 7, borderRadius: 4, background: 'linear-gradient(90deg, rgba(184,115,51,.16) 0%, #B87333 55%, #E39A63 100%)' }} />
         <span>High</span>
         <span style={{ marginLeft: 8 }}>Grey = no data in selection</span>
       </div>
