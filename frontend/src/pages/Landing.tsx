@@ -103,15 +103,17 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
     if (!el || window.matchMedia('(hover: none)').matches) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.display = 'none'; return }
     let tx = window.innerWidth / 2, ty = window.innerHeight / 3
-    let x = tx, y = ty, raf = 0
-    const onMove = (e: PointerEvent) => { tx = e.clientX; ty = e.clientY }
+    let x = tx, y = ty, raf = 0, started = false
     const loop = () => {
       x += (tx - x) * 0.08; y += (ty - y) * 0.08
       el.style.transform = `translate(${x - 260}px, ${y - 260}px)`
       raf = requestAnimationFrame(loop)
     }
+    const onMove = (e: PointerEvent) => {
+      tx = e.clientX; ty = e.clientY
+      if (!started) { started = true; raf = requestAnimationFrame(loop) }
+    }
     window.addEventListener('pointermove', onMove, { passive: true })
-    raf = requestAnimationFrame(loop)
     return () => { window.removeEventListener('pointermove', onMove); cancelAnimationFrame(raf) }
   }, [])
 
