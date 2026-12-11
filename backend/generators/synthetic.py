@@ -3,6 +3,13 @@
 IMPORTANT: Every record produced here is fictional. Names are assembled from
 common name pools and are not associated with any real person. No student
 personally identifiable information is used.
+
+The generator produces *statistically realistic* fictional records: names match
+gender and region, entrance scores correlate with previous academic percentage
+and admission outcomes, birth dates match the class applied for, registration
+dates fall in a Nov-Feb application window, cities are weighted by size, and
+application/student IDs are issued chronologically by registration date.
+It remains clearly-labelled DEMO data — no record represents a real student.
 """
 from __future__ import annotations
 
@@ -10,20 +17,21 @@ import random
 from datetime import date, timedelta
 from typing import Any
 
-# (state, weight, [(city, district, pincode_prefix), ...])
+# (state, weight, [(city, district, pincode), ...]) — larger cities listed first
+# (city selection below is position-weighted, so order matters).
 INDIA_STATES: list[tuple[str, float, list[tuple[str, str, str]]]] = [
     ("Madhya Pradesh", 0.395, [
-        ("Burhanpur", "Burhanpur", "450331"), ("Shahpur", "Burhanpur", "450114"),
-        ("Nepanagar", "Burhanpur", "450221"), ("Indore", "Indore", "452001"),
-        ("Rajendra Nagar", "Indore", "452012"), ("Bhopal", "Bhopal", "462001"),
-        ("Mandideep", "Bhopal", "462026"), ("Jabalpur", "Jabalpur", "482001"),
-        ("Sihora", "Jabalpur", "483001"), ("Ujjain", "Ujjain", "456001"),
-        ("Nagda", "Ujjain", "456331"), ("Gwalior", "Gwalior", "474001"),
-        ("Morar", "Gwalior", "474006"), ("Khandwa", "Khandwa", "450001"),
-        ("Dhar", "Dhar", "454001"), ("Manawar", "Dhar", "454446"),
-        ("Dewas", "Dewas", "455001"), ("Sehore", "Sehore", "466001"),
-        ("Ashta", "Sehore", "466116"), ("Ratlam", "Ratlam", "457001"),
-        ("Jaora", "Ratlam", "457226"), ("Sagar", "Sagar", "470001"),
+        ("Burhanpur", "Burhanpur", "450331"), ("Indore", "Indore", "452001"),
+        ("Bhopal", "Bhopal", "462001"), ("Jabalpur", "Jabalpur", "482001"),
+        ("Ujjain", "Ujjain", "456001"), ("Gwalior", "Gwalior", "474001"),
+        ("Khandwa", "Khandwa", "450001"), ("Dhar", "Dhar", "454001"),
+        ("Dewas", "Dewas", "455001"), ("Ratlam", "Ratlam", "457001"),
+        ("Sagar", "Sagar", "470001"), ("Sehore", "Sehore", "466001"),
+        ("Shahpur", "Burhanpur", "450114"), ("Nepanagar", "Burhanpur", "450221"),
+        ("Rajendra Nagar", "Indore", "452012"), ("Mandideep", "Bhopal", "462026"),
+        ("Sihora", "Jabalpur", "483001"), ("Nagda", "Ujjain", "456331"),
+        ("Morar", "Gwalior", "474006"), ("Manawar", "Dhar", "454446"),
+        ("Ashta", "Sehore", "466116"), ("Jaora", "Ratlam", "457226"),
     ]),
     ("Maharashtra", 0.140, [
         ("Mumbai", "Mumbai City", "400001"), ("Pune", "Pune", "411001"),
@@ -102,25 +110,57 @@ COUNTRIES: list[tuple[str, float, list[tuple[str, str, str]]]] = [
     ("Nepal", 0.38, [("Kathmandu", "Bagmati", "44600"), ("Biratnagar", "Koshi", "56600")]),
     ("Bangladesh", 0.20, [("Dhaka", "Dhaka", "1000"), ("Chattogram", "Chattogram", "4000")]),
     ("United Arab Emirates", 0.14, [("Dubai", "Dubai", "00000"), ("Abu Dhabi", "Abu Dhabi", "00000")]),
-    ("Saudi Arabia", 0.09, [("Riyadh", "Riyadh", "00000"), ("Jeddah", "Makkah", "00000")]),
+    ("Saudi Arabia", 0.09, [("Riyadh", "Riyadh", "11564"), ("Jeddah", "Makkah", "21442")]),
     ("United States", 0.07, [("New York", "New York", "10001"), ("Chicago", "Illinois", "60601")]),
-    ("United Kingdom", 0.05, [("London", "Greater London", "E1"), ("Manchester", "Greater Manchester", "M1")]),
-    ("Canada", 0.04, [("Toronto", "Ontario", "M5H"), ("Vancouver", "British Columbia", "V6B")]),
+    ("United Kingdom", 0.05, [("London", "Greater London", "E1 6AN"), ("Manchester", "Greater Manchester", "M1 2HG")]),
+    ("Canada", 0.04, [("Toronto", "Ontario", "M5H 2N2"), ("Vancouver", "British Columbia", "V6B 1A1")]),
     ("Australia", 0.03, [("Sydney", "New South Wales", "2000"), ("Melbourne", "Victoria", "3000")]),
 ]
 
-GIVEN = [
-    "Aarav", "Aditya", "Ananya", "Aanya", "Aarushi", "Arjun", "Avni", "Ayush", "Bhavya", "Chaarms",
-    "Charvi", "Devansh", "Dhruv", "Diya", "Esha", "Gaurav", "Ira", "Ishaan", "Jai", "Kavya",
-    "Kian", "Kiara", "Krishna", "Meera", "Navya", "Neel", "Nisha", "Ojas", "Pranav", "Priya",
-    "Raha", "Reyansh", "Riya", "Rohan", "Saanvi", "Samaira", "Shaurya", "Shreya", "Siddharth",
-    "Tara", "Vanya", "Vihaan", "Zara", "Aadvik", "Bhairavi", "Chaitanya", "Daksh", "Elina", "Hriday",
+GIVEN_MALE = [
+    "Aarav", "Aditya", "Advait", "Aryan", "Atharv", "Ayush", "Devansh", "Dhruv", "Gaurav",
+    "Ishaan", "Jai", "Kabir", "Kian", "Krishna", "Neel", "Ojas", "Pranav", "Reyansh", "Rohan",
+    "Rudra", "Siddharth", "Vihaan", "Vivaan", "Yuvan", "Anay", "Arnav", "Arjun", "Daksh",
+    "Hriday", "Aadvik", "Aahan", "Rudransh",
 ]
-SURNAME = [
-    "Sharma", "Verma", "Gupta", "Patel", "Singh", "Jain", "Mehta", "Chauhan", "Yadav", "Khan",
-    "Rao", "Iyer", "Nair", "Reddy", "Bose", "Dutta", "Kulkarni", "Deshmukh", "Pawar", "Jadhav",
-    "Malviya", "Rathore", "Sisodia", "Parmar", "Thakur", "Bansal", "Agarwal", "Soni", "Khatri", "Basu",
+GIVEN_FEMALE = [
+    "Aanya", "Aarushi", "Aahana", "Aisha", "Ananya", "Anika", "Avni", "Bhavya", "Charvi",
+    "Diya", "Divya", "Elina", "Esha", "Fatima", "Inaya", "Ira", "Kavya", "Kiara", "Meera",
+    "Myra", "Navya", "Nisha", "Pooja", "Priya", "Riya", "Saanvi", "Samaira", "Sara", "Shreya",
+    "Sneha", "Tanvi", "Tara", "Vanya", "Zara", "Maryam", "Zainab", "Lakshmi",
 ]
+MUSLIM_SURNAMES = ["Khan", "Sheikh", "Ansari", "Ahmed", "Ali", "Hussain", "Mohd", "Pathan"]
+MUSLIM_GIVEN_MALE = ["Mohammed", "Arman", "Faizan", "Sahil", "Rehan", "Adnan", "Zaid", "Yusuf"]
+MUSLIM_GIVEN_FEMALE = ["Aisha", "Fatima", "Zainab", "Maryam", "Noor", "Iqra", "Sana", "Hira"]
+
+SURNAMES_BY_REGION: dict[str, list[str]] = {
+    "central": ["Sharma", "Verma", "Gupta", "Yadav", "Thakur", "Malviya", "Jain", "Soni",
+                "Agarwal", "Bansal", "Rathore", "Sisodia", "Parmar", "Khatri", "Chauhan",
+                "Patel", "Singh", "Kumar", "Mishra", "Tiwari", "Pandey", "Shukla", "Dubey"],
+    "west": ["Patel", "Deshmukh", "Pawar", "Jadhav", "Kulkarni", "Shinde", "Patil", "More",
+             "Sawant", "Joshi", "Shah", "Mehta", "Bhosale", "Mane", "Chavan"],
+    "east": ["Bose", "Dutta", "Basu", "Chakraborty", "Ghosh", "Mukherjee", "Sen", "Das",
+             "Roy", "Banerjee", "Singh", "Kumar", "Mahto", "Saha"],
+    "south": ["Iyer", "Nair", "Reddy", "Rao", "Kumar", "Shetty", "Hegde", "Menon",
+              "Pillai", "Murthy", "Srinivas", "Venkat", "Desai", "Acharya"],
+    "north": ["Singh", "Gill", "Brar", "Sidhu", "Yadav", "Chauhan", "Rana", "Hooda",
+              "Malhotra", "Kapoor", "Khanna", "Arora", "Aggarwal", "Saxena"],
+    "intl": ["Khan", "Sheikh", "Ansari", "Rahman", "Ahmed", "Ali", "Hussain", "Mohamed"],
+}
+
+def _surname_pool(state: str, country: str) -> list[str]:
+    if country != "India":
+        return SURNAMES_BY_REGION["intl"]
+    if state in ("Maharashtra", "Gujarat"):
+        return SURNAMES_BY_REGION["west"]
+    if state in ("West Bengal", "Bihar", "Odisha", "Assam"):
+        return SURNAMES_BY_REGION["east"]
+    if state in ("Karnataka", "Telangana"):
+        return SURNAMES_BY_REGION["south"]
+    if state in ("Punjab", "Haryana", "Uttar Pradesh", "Delhi", "Rajasthan"):
+        return SURNAMES_BY_REGION["north"]
+    return SURNAMES_BY_REGION["central"]  # Madhya Pradesh + Chhattisgarh + others
+
 SCHOOL_PREFIX = [
     "Saraswati", "Vidya", "St. Mary's", "Model", "Central", "Navodaya", "Kendriya", "Surya",
     "Bal Bharati", "Delhi Public", "St. Xavier's", "Adarsh", "Shree", "Sanchi", "Greenfield",
@@ -130,8 +170,11 @@ SCHOOL_SUFFIX = ["Vidyalaya", "School", "Academy", "Higher Secondary School", "P
 SCHOOL_TYPES = ["CBSE", "ICSE", "State Board", "CBSE", "State Board", "ICSE", "Other"]
 CLASSES = ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"]
 GENDERS = [("Male", 0.51), ("Female", 0.47), ("Other", 0.02)]
-STATUSES = [("Admitted", 0.62), ("Waitlisted", 0.13), ("Not Admitted", 0.13), ("Pending", 0.12)]
-SOURCES = ["Website", "School Visit", "Social Media", "Friend / Family", "Newspaper", "Alumni Referral", "Walk-in", "Other"]
+SOURCES_WEIGHTED = [
+    ("Website", 0.26), ("Friend / Family", 0.18), ("School Visit", 0.14),
+    ("Social Media", 0.12), ("Newspaper", 0.08), ("Other", 0.08),
+    ("Alumni Referral", 0.07), ("Walk-in", 0.07),
+]
 YEARS = [2022, 2023, 2024, 2025, 2026]
 YEAR_WEIGHTS = [0.176, 0.186, 0.197, 0.211, 0.230]  # gently increasing intake
 
@@ -147,7 +190,7 @@ def _weighted_choice(rng: random.Random, items: list[tuple[Any, float]]):
     return items[-1][0]
 
 
-def _region(rng: random.Random) -> tuple[str, str, str, str]:
+def _region(rng: random.Random) -> tuple[str, str, str, str, str]:
     if rng.random() < 0.968:
         state = _weighted_choice(rng, [(s, w) for s, w, _ in INDIA_STATES])
         cities = next(c for s, _, c in INDIA_STATES if s == state)
@@ -156,8 +199,25 @@ def _region(rng: random.Random) -> tuple[str, str, str, str]:
         country = _weighted_choice(rng, [(c, w) for c, w, _ in COUNTRIES])
         cities = next(city_list for name, _, city_list in COUNTRIES if name == country)
         state = "International"
-    city, district, pincode = rng.choice(cities)
+    # Larger cities (listed first) draw proportionally more applicants.
+    weights = [1.0 / (1.0 + i * 0.45) for i in range(len(cities))]
+    city, district, pincode = rng.choices(cities, weights=weights, k=1)[0]
     return country, state, city, district, pincode
+
+
+def _status_for_score(rng: random.Random, score: float | None) -> str:
+    """Admission outcome correlated with entrance score (competitive intake)."""
+    if score is None:
+        return rng.choices(["Pending", "Waitlisted"], weights=[0.7, 0.3])[0]
+    if score >= 395:
+        return rng.choices(["Admitted", "Waitlisted", "Pending", "Not Admitted"], weights=[82, 10, 5, 3])[0]
+    if score >= 340:
+        return rng.choices(["Admitted", "Waitlisted", "Pending", "Not Admitted"], weights=[66, 16, 10, 8])[0]
+    if score >= 285:
+        return rng.choices(["Admitted", "Waitlisted", "Pending", "Not Admitted"], weights=[38, 24, 18, 20])[0]
+    if score >= 220:
+        return rng.choices(["Admitted", "Waitlisted", "Pending", "Not Admitted"], weights=[14, 18, 28, 40])[0]
+    return rng.choices(["Admitted", "Waitlisted", "Pending", "Not Admitted"], weights=[3, 7, 30, 60])[0]
 
 
 def generate_records(total: int, seed: int) -> list[dict[str, Any]]:
@@ -170,50 +230,59 @@ def generate_records(total: int, seed: int) -> list[dict[str, Any]]:
         count = int(total * weight)
         if year == YEARS[-1]:
             count = total - len(records)
+        year_records: list[dict[str, Any]] = []
         for _ in range(count):
-            counter += 1
             country, state, city, district, pincode = _region(rng)
             gender = _weighted_choice(rng, GENDERS)
             class_applied = rng.choice(CLASSES)
-            status = _weighted_choice(rng, STATUSES)
-            given = rng.choice(GIVEN)
-            surname = rng.choice(SURNAME)
+            class_index = CLASSES.index(class_applied)
+
+            # Names match gender (and roughly, region).
+            if rng.random() < 0.06:
+                given = rng.choice(GIVEN_MALE if gender == "Male" else GIVEN_FEMALE + MUSLIM_GIVEN_FEMALE) \
+                    if gender != "Male" else rng.choice(GIVEN_MALE + MUSLIM_GIVEN_MALE)
+                surname = rng.choice(MUSLIM_SURNAMES)
+            else:
+                if gender == "Male":
+                    given = rng.choice(GIVEN_MALE)
+                elif gender == "Female":
+                    given = rng.choice(GIVEN_FEMALE)
+                else:
+                    given = rng.choice(GIVEN_MALE + GIVEN_FEMALE)
+                surname = rng.choice(_surname_pool(state, country))
             full_name = f"{given} {surname}"
 
-            # Entrance score roughly bell-shaped between 110 and 495.
-            score = round(max(110, min(495, rng.gauss(330, 62))), 1)
-            percentage = round(max(32, min(99.5, score / 4.85 + rng.uniform(-2.5, 2.5))), 1)
-            prev_pct = round(max(42, min(99, rng.gauss(76, 10))), 1)
+            # Ability drives both previous percentage and entrance score,
+            # so the three numbers behave like real applicant data.
+            ability = rng.gauss(74, 11)
+            prev_pct = round(max(42.0, min(99.0, ability + rng.gauss(0, 3))), 1)
+            score = round(max(110.0, min(495.0, ability * 4.6 + rng.gauss(0, 42))), 1)
+            percentage = round(score / 5.0, 1)  # score is out of 500
+            status = _status_for_score(rng, score)
 
-            birth_year = 2026 - (5 + ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"].index(class_applied))
-            try:
-                dob = date(birth_year, rng.randint(1, 12), rng.randint(1, 28))
-            except ValueError:
-                dob = date(birth_year, 6, 15)
+            # Age-appropriate date of birth: Class 6 ≈ 11 years old at admission.
+            birth_year = year - (11 + class_index)
+            dob = date(birth_year, rng.randint(1, 12), rng.randint(1, 28))
 
-            reg_date = date(year, rng.randint(1, 11), rng.randint(1, 28))
-            try:
-                reg_date = date(year, rng.randint(1, 11), rng.randint(1, 28))
-            except ValueError:
-                reg_date = date(year, 6, 15)
+            # Applications open 1 Nov (previous year) to end of Feb, exam year.
+            reg_date = date(year - 1, 11, 1) + timedelta(days=rng.randint(0, 119))
 
             # A small, realistic amount of missing data so quality checks are meaningful.
             roll = rng.random()
             if roll < 0.015:
                 prev_pct = None
-            if roll >= 0.015 and roll < 0.022:
+            elif roll < 0.022:
                 pincode = ""
-            if roll >= 0.022 and roll < 0.027:
+            elif roll < 0.027:
                 score = None
                 percentage = None
-            if roll >= 0.027 and roll < 0.0295:
+                status = "Pending"
+            elif roll < 0.0295:
                 dob = None
 
-            school_name = f"{rng.choice(SCHOOL_PREFIX)} {rng.choice(SCHOOL_SUFFIX)}"
+            school_name = f"{rng.choice(SCHOOL_PREFIX)} {rng.choice(SCHOOL_SUFFIX)}, {city}"
 
-            records.append({
-                "student_id": f"MVA{year}{counter:06d}",
-                "application_id": f"APP-{year}-{counter:06d}-{rng.randrange(16 ** 4):04X}",
+            year_records.append({
                 "full_name": full_name,
                 "gender": gender,
                 "date_of_birth": dob,
@@ -233,9 +302,18 @@ def generate_records(total: int, seed: int) -> list[dict[str, Any]]:
                 "previous_academic_percentage": prev_pct,
                 "admission_status": status,
                 "registration_date": reg_date,
-                "source_referral": rng.choice(SOURCES),
+                "source_referral": _weighted_choice(rng, SOURCES_WEIGHTED),
                 "is_synthetic": True,
             })
+
+        # Issue student/application IDs chronologically within the year,
+        # the way a real admissions office would.
+        year_records.sort(key=lambda r: r["registration_date"])
+        for rec in year_records:
+            counter += 1
+            rec["student_id"] = f"MVA{year}{counter:06d}"
+            rec["application_id"] = f"APP-{year}-{counter:06d}-{rng.randrange(16 ** 4):04X}"
+            records.append(rec)
 
     rng.shuffle(records)
     return records
