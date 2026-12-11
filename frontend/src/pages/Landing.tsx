@@ -135,6 +135,34 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
     return () => document.removeEventListener('click', onClick)
   }, [])
 
+  // JavaScript magnetic pull on hero buttons (subtle attraction to cursor).
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const btns = [...document.querySelectorAll<HTMLElement>('.rm-hero .btn')]
+    const cleanups: Array<() => void> = []
+    btns.forEach(btn => {
+      const onMove = (e: MouseEvent) => {
+        const r = btn.getBoundingClientRect()
+        const dx = e.clientX - (r.left + r.width / 2)
+        const dy = e.clientY - (r.top + r.height / 2)
+        btn.style.transition = 'transform .18s ease-out'
+        btn.style.transform = `translate(${dx * 0.08}px, ${dy * 0.12}px)`
+      }
+      const onLeave = () => {
+        btn.style.transition = 'transform .4s cubic-bezier(.2,.8,.2,1)'
+        btn.style.transform = ''
+      }
+      btn.addEventListener('mousemove', onMove)
+      btn.addEventListener('mouseleave', onLeave)
+      cleanups.push(() => {
+        btn.removeEventListener('mousemove', onMove)
+        btn.removeEventListener('mouseleave', onLeave)
+      })
+    })
+    return () => cleanups.forEach(fn => fn())
+  }, [])
+
   // JavaScript tilt interaction on gallery cards (mouse-follow 3D).
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
