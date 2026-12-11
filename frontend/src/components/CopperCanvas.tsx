@@ -18,6 +18,7 @@ export default function CopperCanvas() {
     let w = 0, h = 0, raf = 0, running = false, visible = true
     let particles: Particle[] = []
     const mouse = { x: -9999, y: -9999 }
+    let meteor: { x: number; y: number; vx: number; vy: number; life: number } | null = null
 
     const seed = () => {
       const count = Math.min(90, Math.max(28, Math.floor((w * h) / 22000)))
@@ -76,6 +77,23 @@ export default function CopperCanvas() {
         if (p.x > w + 6) p.x = -6
       }
       draw(now)
+      // Occasional shooting star streaking across the hero sky.
+      if (!meteor && Math.random() < 0.0035) {
+        meteor = { x: Math.random() * w * 0.5 + w * 0.3, y: Math.random() * h * 0.25, vx: -(5 + Math.random() * 4), vy: 2.6 + Math.random() * 1.6, life: 46 }
+      }
+      if (meteor) {
+        meteor.x += meteor.vx; meteor.y += meteor.vy; meteor.life--
+        const a = Math.max(0, meteor.life / 46)
+        ctx.strokeStyle = `rgba(247,222,139,${0.75 * a})`
+        ctx.lineWidth = 2
+        ctx.beginPath()
+        ctx.moveTo(meteor.x, meteor.y)
+        ctx.lineTo(meteor.x - meteor.vx * 9, meteor.y - meteor.vy * 9)
+        ctx.stroke()
+        ctx.fillStyle = `rgba(255,255,255,${a})`
+        ctx.beginPath(); ctx.arc(meteor.x, meteor.y, 2.2, 0, Math.PI * 2); ctx.fill()
+        if (meteor.life <= 0 || meteor.x < -80 || meteor.y > h + 40) meteor = null
+      }
       if (visible && !document.hidden && !reduced) raf = requestAnimationFrame(step)
       else running = false
     }

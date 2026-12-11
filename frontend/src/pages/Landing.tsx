@@ -163,6 +163,60 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
     return () => cleanups.forEach(fn => fn())
   }, [])
 
+  // JavaScript cursor trail: tiny golden sparks drifting from the pointer.
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let last = 0
+    const dots: HTMLElement[] = []
+    const onMove = (e: PointerEvent) => {
+      const now = performance.now()
+      if (now - last < 45 || document.hidden) return
+      last = now
+      const s = document.createElement('span')
+      s.className = 'trail-dot'
+      s.style.left = `${e.clientX}px`
+      s.style.top = `${e.clientY}px`
+      s.style.setProperty('--dx', `${(Math.random() - 0.5) * 26}px`)
+      document.body.appendChild(s)
+      dots.push(s)
+      if (dots.length > 22) dots.shift()?.remove()
+      window.setTimeout(() => {
+        s.remove()
+        const i = dots.indexOf(s)
+        if (i >= 0) dots.splice(i, 1)
+      }, 720)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      dots.forEach(d => d.remove())
+    }
+  }, [])
+
+  // JavaScript scroll parallax inside gallery cards.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const vh = window.innerHeight
+      document.querySelectorAll<HTMLElement>('.rm-card').forEach(card => {
+        const r = card.getBoundingClientRect()
+        if (r.bottom < -80 || r.top > vh + 80) return
+        const p = (r.top + r.height / 2 - vh / 2) / vh
+        card.style.setProperty('--py', `${(-p * 14).toFixed(1)}px`)
+      })
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    update()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
   // JavaScript tilt interaction on gallery cards (mouse-follow 3D).
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
