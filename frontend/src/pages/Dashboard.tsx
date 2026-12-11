@@ -97,13 +97,13 @@ export default function Dashboard() {
           <svg className="or-spark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="orSparkFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#E39A63" stopOpacity=".42" />
+                <stop offset="0%" stopColor="#34D399" stopOpacity=".42" />
                 <stop offset="100%" stopColor="#7c5cff" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path className="or-spark-area" d={sparkArea} fill="url(#orSparkFill)" />
-            <path className="or-spark-line" d={sparkLine} fill="none" stroke="#E39A63" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-            <circle className="or-spark-dot" cx={sparkLast.x} cy={sparkLast.y} r="2" fill="#fff" stroke="#E39A63" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+            <path className="or-spark-line" d={sparkLine} fill="none" stroke="#34D399" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            <circle className="or-spark-dot" cx={sparkLast.x} cy={sparkLast.y} r="2" fill="#fff" stroke="#34D399" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="kh-foot">
             <span>{ov.yearly[0]?.year ?? '—'} → {ov.yearly.at(-1)?.year ?? '—'}</span>
@@ -192,7 +192,7 @@ export default function Dashboard() {
         <div className="card reveal">
           <h3 className="card-title">Class Applied For</h3>
           <p className="card-sub">Students by class/grade</p>
-          <BarDistribution data={ov.class_distribution} horizontal height={210} color="#E39A63" max={7} />
+          <BarDistribution data={ov.class_distribution} horizontal height={210} color="#34D399" max={7} />
         </div>
       </div>
 

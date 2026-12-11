@@ -278,7 +278,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
             <div className="rm-panel">
               <h3>Country-wise presence</h3>
               <p className="card-sub">Distribution across represented countries</p>
-              {orbit && <MiniBars data={orbit.top_countries} max={8} color="#E39A63" />}
+              {orbit && <MiniBars data={orbit.top_countries} max={8} color="#34D399" />}
             </div>
           </div>
         </section>
