@@ -218,6 +218,31 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
     }
   }, [])
 
+  // JavaScript custom cursor: gold dot + lagging ring that grows over interactive elements.
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const dot = document.querySelector<HTMLElement>('.cursor-dot')
+    const ring = document.querySelector<HTMLElement>('.cursor-ring')
+    if (!dot || !ring) return
+    let tx = -100, ty = -100, dx = tx, dy = ty, rx = tx, ry = ty, raf = 0, running = false
+    const loop = () => {
+      dx += (tx - dx) * 0.35; dy += (ty - dy) * 0.35
+      rx += (tx - rx) * 0.16; ry += (ty - ry) * 0.16
+      dot.style.transform = `translate(${dx}px, ${dy}px)`
+      ring.style.transform = `translate(${rx}px, ${ry}px)`
+      raf = requestAnimationFrame(loop)
+    }
+    const onMove = (e: PointerEvent) => {
+      tx = e.clientX; ty = e.clientY
+      if (!running) { running = true; raf = requestAnimationFrame(loop) }
+      const t = e.target as HTMLElement | null
+      ring.classList.toggle('grow', !!t?.closest?.('a, button, .rm-card, [role="button"]'))
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => { window.removeEventListener('pointermove', onMove); cancelAnimationFrame(raf) }
+  }, [])
+
   // JavaScript tilt interaction on gallery cards (mouse-follow 3D).
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
@@ -321,6 +346,8 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
       <a className="skip-link" href="#main">Skip to main content</a>
       <div className="rm-glow" ref={glowRef} aria-hidden="true" />
       <div className="rm-progress" aria-hidden="true" />
+      <div className="cursor-dot" aria-hidden="true" />
+      <div className="cursor-ring" aria-hidden="true" />
       {intro && (
         <div className="rm-intro" aria-hidden="true">
           <div className="rm-intro-in"><span className="rm-intro-dot" />Synchronizing<span className="rm-intro-blocks">▮▮▮▯▯</span></div>
@@ -345,6 +372,8 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
       <main id="main">
         <header className="rm-hero">
           <CopperCanvas />
+          <span className="rm-orb orb-a" aria-hidden="true" />
+          <span className="rm-orb orb-b" aria-hidden="true" />
           <div className="rm-corner rm-corner-tr" aria-hidden="true">MVA.SYS — Live Sync<br />SEC.01 / Overview</div>
           <div className="rm-corner rm-corner-bl" aria-hidden="true"><span className="barcode on-dark" />Log 2026 · Burhanpur · MP</div>
           <div className="rm-hero-in">
