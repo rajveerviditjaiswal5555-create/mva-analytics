@@ -139,15 +139,16 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const cards = [...document.querySelectorAll<HTMLElement>('.rm-card')]
+    const cards = [...document.querySelectorAll<HTMLElement>('.rm-card, .rm-outlook-card')]
     const cleanups: Array<() => void> = []
     cards.forEach(card => {
       const onMove = (e: MouseEvent) => {
         const r = card.getBoundingClientRect()
         const px = (e.clientX - r.left) / r.width - 0.5
         const py = (e.clientY - r.top) / r.height - 0.5
+        const max = card.classList.contains('rm-card') ? 7 : 4
         card.style.transition = 'transform .12s ease-out'
-        card.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg) scale(1.02)`
+        card.style.transform = `perspective(900px) rotateY(${px * max}deg) rotateX(${-py * max}deg) scale(1.02)`
       }
       const onLeave = () => {
         card.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1)'

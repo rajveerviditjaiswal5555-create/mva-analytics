@@ -45,6 +45,8 @@ async def security_headers(request, call_next):
     response = await call_next(request)
     if request.url.path.startswith("/assets/"):
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    elif request.url.path.startswith(("/images/", "/fonts/")):
+        response.headers["Cache-Control"] = "public, max-age=86400"
     elif request.url.path in ("/", "/index.html"):
         response.headers["Cache-Control"] = "no-cache"
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
