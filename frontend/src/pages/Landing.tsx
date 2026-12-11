@@ -437,7 +437,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
 
       {lightbox !== null && (
         <div className="rm-lightbox" role="dialog" aria-modal="true" aria-label={`Photo: ${GALLERY[lightbox].title}`} onClick={() => setLightbox(null)}>
-          <button type="button" className="rm-lb-close" onClick={() => setLightbox(null)} aria-label="Close photo">×</button>
+          <button type="button" className="rm-lb-close" autoFocus onClick={() => setLightbox(null)} aria-label="Close photo">×</button>
           <button type="button" className="rm-lb-nav prev" aria-label="Previous photo"
             onClick={e => { e.stopPropagation(); setLightbox((lightbox - 1 + GALLERY.length) % GALLERY.length) }}>‹</button>
           <figure onClick={e => e.stopPropagation()}>
