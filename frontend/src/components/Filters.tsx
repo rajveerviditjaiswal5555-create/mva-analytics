@@ -65,7 +65,7 @@ export default function Filters({ options, filters, onChange, showRanges = true 
         {visibleFields.map(field => (
           <div className="field" key={field.key}>
             <label>{field.label}</label>
-            <select value={filters[field.key] || ''} onChange={e => set(field.key, e.target.value)}>
+            <select aria-label={field.label} value={filters[field.key] || ''} onChange={e => set(field.key, e.target.value)}>
               <option value="">All {field.label.toLowerCase()}s</option>
               {optsFor(field).map(value => (
                 <option key={String(value)} value={String(value)}>{String(value)}</option>

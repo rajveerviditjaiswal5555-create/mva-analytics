@@ -26,6 +26,7 @@ const GALLERY = [
 export default function Landing({ onLogin }: { onLogin: () => void }) {
   const [orbit, setOrbit] = useState<OrbitData | null>(null)
   const [lightbox, setLightbox] = useState<number | null>(null)
+  const [intro, setIntro] = useState(true)
   // Defer the heavy WebGL chunk until the browser is idle so text/stats paint instantly.
   const [sceneReady, setSceneReady] = useState(false)
   useEffect(() => {
@@ -246,6 +247,39 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
     return () => cleanups.forEach(fn => fn())
   }, [])
 
+  // Intro loader (Continuance-style "synchronizing" flash, ~1.5s).
+  useEffect(() => {
+    const id = window.setTimeout(() => setIntro(false), 1500)
+    return () => window.clearTimeout(id)
+  }, [])
+
+  // Scramble-decode effect on section titles when they scroll into view.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const els = [...document.querySelectorAll<HTMLElement>('.rm-title')]
+    const chars = '!<>-_\\/[]{}=+*^?#01'
+    const scramble = (el: HTMLElement) => {
+      const final = el.dataset.final || el.textContent || ''
+      const start = performance.now()
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / 750)
+        const reveal = Math.floor(p * final.length)
+        el.textContent = final.split('').map((ch, i) => (i < reveal || ch === ' ' ? ch : chars[Math.floor(Math.random() * chars.length)])).join('')
+        if (p < 1) requestAnimationFrame(tick)
+        else el.textContent = final
+      }
+      requestAnimationFrame(tick)
+    }
+    els.forEach(el => { el.dataset.final = el.textContent || '' })
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { scramble(en.target as HTMLElement); io.unobserve(en.target) }
+      })
+    }, { threshold: 0.4 })
+    els.forEach(el => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
   // Lightbox keyboard controls (Esc / arrows).
   useEffect(() => {
     if (lightbox === null) return
@@ -287,6 +321,11 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
       <a className="skip-link" href="#main">Skip to main content</a>
       <div className="rm-glow" ref={glowRef} aria-hidden="true" />
       <div className="rm-progress" aria-hidden="true" />
+      {intro && (
+        <div className="rm-intro" aria-hidden="true">
+          <div className="rm-intro-in"><span className="rm-intro-dot" />Synchronizing<span className="rm-intro-blocks">▮▮▮▯▯</span></div>
+        </div>
+      )}
       <nav className="rm-nav">
         <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={144} height={54} />
         <div className="rm-links">
@@ -306,6 +345,8 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
       <main id="main">
         <header className="rm-hero">
           <CopperCanvas />
+          <div className="rm-corner rm-corner-tr" aria-hidden="true">MVA.SYS — Live Sync<br />SEC.01 / Overview</div>
+          <div className="rm-corner rm-corner-bl" aria-hidden="true"><span className="barcode on-dark" />Log 2026 · Burhanpur · MP</div>
           <div className="rm-hero-in">
             <span className="rm-badge">✦ Burhanpur · Madhya Pradesh · India</span>
             <h1>Where Ambition Meets <em>Achievement</em></h1>
@@ -363,7 +404,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
           <p className="rm-intro">Real moments from campus — laboratories, robotics, smart classrooms, debate and sport. Photographs from the academy community.</p>
           <div className="rm-gallery">
             {GALLERY.map((g, i) => (
-              <figure className="rm-card" key={g.title} role="button" tabIndex={0} aria-label={`View photo: ${g.title}`}
+              <figure className="rm-card" key={g.title} role="button" tabIndex={0} data-tab={`LOG 0${i + 1} G`} aria-label={`View photo: ${g.title}`}
                 onClick={() => setLightbox(i)}
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightbox(i) } }}>
                 <img src={g.src} alt={g.title} loading="lazy" decoding="async" width={900} height={675} />
@@ -486,6 +527,8 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
             </div>
           </div>
         </div>
+        <span className="barcode on-dark" aria-hidden="true" style={{ display: 'block', marginBottom: 14 }} />
+        <div className="rm-logline">LOG 2026 · MVA.SYS synced · 16,500 records</div>
         <div className="rm-copy">© {new Date().getFullYear()} Macro Vision Academy · Analytics Platform v2.0</div>
       </footer>
 

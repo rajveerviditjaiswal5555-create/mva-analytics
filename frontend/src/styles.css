@@ -1104,6 +1104,21 @@ table.data td.num { text-align: right; }
 .or-mode .card, .or-mode .kpi, .or-mode .kpi-hero { box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(245,197,66,.09); }
 .spark-particle { position: fixed; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle, #F7DE8B, #E8A33D); box-shadow: 0 0 10px 2px rgba(245,197,66,.65); z-index: 999; pointer-events: none; transform: translate(-50%,-50%); animation: sparkFly .7s cubic-bezier(.2,.8,.2,1) forwards; }
 @keyframes sparkFly { to { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(.15); opacity: 0; } }
+/* Kept from the reference: folder tabs, barcodes, log lines, intro loader (royal colours) */
+.barcode.on-dark { height: 26px; width: 118px; background: repeating-linear-gradient(90deg, rgba(244,244,244,.85) 0 2px, transparent 2px 5px, rgba(244,244,244,.85) 5px 6px, transparent 6px 10px, rgba(244,244,244,.85) 10px 13px, transparent 13px 15px, rgba(244,244,244,.85) 15px 16px, transparent 16px 20px); }
+.rm-corner { position: absolute; z-index: 2; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,244,244,.92); text-shadow: 0 1px 10px rgba(3,9,26,.6); }
+.rm-corner-tr { top: 96px; right: 22px; text-align: right; }
+.rm-corner-bl { left: 22px; bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.rm-card::before { content: attr(data-tab); position: absolute; top: 0; left: 14px; z-index: 2; background: #0F2B5C; color: #F5F9FF; font-size: 10px; letter-spacing: .12em; padding: 6px 12px 5px; clip-path: polygon(0 100%, 0 22%, 5% 0, 94% 0, 100% 42%, 100% 100%); }
+.rm-logline { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9FB8DD; margin-bottom: 14px; }
+.rm-logline::after { content: '_'; color: #F5C542; animation: introBlink .8s steps(2) infinite; }
+.rm-intro { position: fixed; inset: 0; z-index: 300; background: #050E24; display: grid; place-items: center; animation: introFade .45s ease 1s forwards; pointer-events: none; }
+.rm-intro-in { font-size: 13px; letter-spacing: .2em; color: #F5F9FF; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.rm-intro-dot { width: 9px; height: 9px; background: #F5C542; animation: introBlink .5s steps(2) infinite; }
+.rm-intro-blocks { color: #60A5FA; animation: introBlink .45s steps(2) infinite; }
+@keyframes introBlink { 50% { opacity: .15; } }
+@keyframes introFade { to { opacity: 0; visibility: hidden; } }
+@media (max-width: 900px) { .rm-corner { display: none; } }
 .rm-nav-actions { display: flex; gap: 10px; align-items: center; }
 .rm-nav .btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; background: transparent; }
 .rm-nav .btn-ghost:hover { border-color: #F7DE8B; color: #F7DE8B; }
