@@ -25,6 +25,7 @@ const GALLERY = [
 
 export default function Landing({ onLogin }: { onLogin: () => void }) {
   const [orbit, setOrbit] = useState<OrbitData | null>(null)
+  const [lightbox, setLightbox] = useState<number | null>(null)
   // Defer the heavy WebGL chunk until the browser is idle so text/stats paint instantly.
   const [sceneReady, setSceneReady] = useState(false)
   useEffect(() => {
@@ -162,6 +163,18 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
     return () => cleanups.forEach(fn => fn())
   }, [])
 
+  // Lightbox keyboard controls (Esc / arrows).
+  useEffect(() => {
+    if (lightbox === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null)
+      if (e.key === 'ArrowRight') setLightbox((lightbox + 1) % GALLERY.length)
+      if (e.key === 'ArrowLeft') setLightbox((lightbox - 1 + GALLERY.length) % GALLERY.length)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [lightbox])
+
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   const glowRef = useRef<HTMLDivElement>(null)
@@ -188,6 +201,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
 
   return (
     <div className="rm">
+      <a className="skip-link" href="#main">Skip to main content</a>
       <div className="rm-glow" ref={glowRef} aria-hidden="true" />
       <div className="rm-progress" aria-hidden="true" />
       <nav className="rm-nav">
@@ -206,7 +220,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
         </div>
       </nav>
 
-      <main>
+      <main id="main">
         <header className="rm-hero">
           <CopperCanvas />
           <div className="rm-hero-in">
@@ -265,8 +279,10 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
           <h2 className="rm-title">Life at Macro Vision Academy</h2>
           <p className="rm-intro">Real moments from campus — laboratories, robotics, smart classrooms, debate and sport. Photographs from the academy community.</p>
           <div className="rm-gallery">
-            {GALLERY.map(g => (
-              <figure className="rm-card" key={g.title}>
+            {GALLERY.map((g, i) => (
+              <figure className="rm-card" key={g.title} role="button" tabIndex={0} aria-label={`View photo: ${g.title}`}
+                onClick={() => setLightbox(i)}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightbox(i) } }}>
                 <img src={g.src} alt={g.title} loading="lazy" decoding="async" width={900} height={675} />
                 <figcaption><b>{g.title}</b><small>{g.sub}</small></figcaption>
               </figure>
@@ -389,6 +405,20 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
         </div>
         <div className="rm-copy">© {new Date().getFullYear()} Macro Vision Academy · Analytics Platform v2.0</div>
       </footer>
+
+      {lightbox !== null && (
+        <div className="rm-lightbox" role="dialog" aria-modal="true" aria-label={`Photo: ${GALLERY[lightbox].title}`} onClick={() => setLightbox(null)}>
+          <button type="button" className="rm-lb-close" onClick={() => setLightbox(null)} aria-label="Close photo">×</button>
+          <button type="button" className="rm-lb-nav prev" aria-label="Previous photo"
+            onClick={e => { e.stopPropagation(); setLightbox((lightbox - 1 + GALLERY.length) % GALLERY.length) }}>‹</button>
+          <figure onClick={e => e.stopPropagation()}>
+            <img src={GALLERY[lightbox].src} alt={GALLERY[lightbox].title} />
+            <figcaption><b>{GALLERY[lightbox].title}</b><small>{GALLERY[lightbox].sub}</small></figcaption>
+          </figure>
+          <button type="button" className="rm-lb-nav next" aria-label="Next photo"
+            onClick={e => { e.stopPropagation(); setLightbox((lightbox + 1) % GALLERY.length) }}>›</button>
+        </div>
+      )}
     </div>
   )
 }

@@ -113,6 +113,7 @@ export default function Layout({ page, onNavigate, user, onLogout, isDemo, title
 
   return (
     <div className="app-shell or-mode">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
           <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={118} height={44} />
@@ -183,7 +184,7 @@ export default function Layout({ page, onNavigate, user, onLogout, isDemo, title
           </div>
         </header>
         {busy && <div className="top-progress" role="status" aria-label="Loading data"><span /></div>}
-        <main className="content page-enter" key={page}>
+        <main className="content page-enter" key={page} id="main-content" tabIndex={-1}>
           {children}
         </main>
         {page === 'dashboard' && <GuidedTour />}

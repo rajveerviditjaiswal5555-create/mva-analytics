@@ -15,7 +15,7 @@ interface Props {
 }
 
 export default function KpiCard({
-  label, value, icon, color = '#0d99ff', tint = '#e8f4ff',
+  label, value, icon, color = '#2563EB', tint = '#DBEAFE',
   decimals = 0, prefix = '', suffix = '', foot, index = 0, compact = false,
 }: Props) {
   return (

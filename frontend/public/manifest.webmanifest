@@ -1,0 +1,15 @@
+{
+  "name": "Macro Vision Academy — Student Entrance Analytics",
+  "short_name": "MVA Analytics",
+  "description": "Student entrance analytics and forecasting for Macro Vision Academy, Burhanpur.",
+  "start_url": "/#/landing",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050E24",
+  "theme_color": "#050E24",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

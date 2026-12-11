@@ -124,11 +124,11 @@ export default function Dashboard() {
       </div>
 
       <div className="stat-strip reveal">
-        <div className="stat-item"><div className="stat-label">States / regions</div><div className="stat-value">{ov.states_count}</div><div className="stat-foot">geographical reach</div></div>
-        <div className="stat-item"><div className="stat-label">Districts</div><div className="stat-value">{ov.districts_count}</div><div className="stat-foot">represented</div></div>
-        <div className="stat-item"><div className="stat-label">Cities</div><div className="stat-value">{ov.cities_count}</div><div className="stat-foot">distinct locations</div></div>
-        <div className="stat-item"><div className="stat-label">Countries</div><div className="stat-value">{ov.countries_count}</div><div className="stat-foot">Indian &amp; overseas</div></div>
-        <div className="stat-item"><div className="stat-label">5-year growth</div><div className="stat-value" style={{ color: growthColor(ov.five_year_growth) }}>{ov.five_year_growth}%</div><div className="stat-foot" style={{ textTransform: 'capitalize' }}>{ov.trend} trend</div></div>
+        <div className="stat-item"><div className="stat-label">States / regions</div><div className="stat-value"><AnimatedNumber value={ov.states_count} /></div><div className="stat-foot">geographical reach</div></div>
+        <div className="stat-item"><div className="stat-label">Districts</div><div className="stat-value"><AnimatedNumber value={ov.districts_count} /></div><div className="stat-foot">represented</div></div>
+        <div className="stat-item"><div className="stat-label">Cities</div><div className="stat-value"><AnimatedNumber value={ov.cities_count} /></div><div className="stat-foot">distinct locations</div></div>
+        <div className="stat-item"><div className="stat-label">Countries</div><div className="stat-value"><AnimatedNumber value={ov.countries_count} /></div><div className="stat-foot">Indian &amp; overseas</div></div>
+        <div className="stat-item"><div className="stat-label">5-year growth</div><div className="stat-value" style={{ color: growthColor(ov.five_year_growth) }}><AnimatedNumber value={ov.five_year_growth} decimals={1} suffix="%" /></div><div className="stat-foot" style={{ textTransform: 'capitalize' }}>{ov.trend} trend</div></div>
       </div>
 
       <div className="section-head reveal" id="or-insights">
@@ -187,7 +187,7 @@ export default function Dashboard() {
         <div className="card reveal">
           <h3 className="card-title">Admission Status</h3>
           <p className="card-sub">Distribution within the selection</p>
-          <BarDistribution data={ov.status_distribution} horizontal height={210} color="#9747ff" max={6} />
+          <BarDistribution data={ov.status_distribution} horizontal height={210} color="#2563EB" max={6} />
         </div>
         <div className="card reveal">
           <h3 className="card-title">Class Applied For</h3>
