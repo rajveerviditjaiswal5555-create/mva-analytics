@@ -995,8 +995,9 @@ table.data td.num { text-align: right; }
    MVA REMAKE — brand palette (blue / saffron / gold), real photography
    Reskins the legacy .or-mode layer and powers the new landing + login.
    ========================================================================== */
-.brand-logo { height: 36px; width: auto; display: block; }
-.brand-logo-lg { height: 54px; width: auto; display: block; }
+.brand-logo { height: 44px; width: auto; display: block; }
+.brand-logo-lg { height: 72px; width: auto; display: block; }
+.assistant-logo { height: 34px; width: auto; display: block; flex: 0 0 auto; }
 .btn-gold { background: linear-gradient(135deg, #E39A63, #9C5A33); }
 .btn-gold:hover { background: linear-gradient(135deg, #F0B183, #B87333); box-shadow: 0 10px 22px -8px rgba(227, 154, 99, .7); }
 .aurora .a1 { background: radial-gradient(circle, #B87333, transparent 68%); }
@@ -1073,7 +1074,7 @@ table.data td.num { text-align: right; }
 /* ============ LANDING (rm-) ============ */
 .rm { background: var(--canvas); color: var(--ink-900); }
 .rm-nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px clamp(18px, 4vw, 56px); background: rgba(20, 11, 7, .94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(235,196,154,.35); }
-.rm-nav .brand-logo { height: 44px; }
+.rm-nav .brand-logo { height: 54px; }
 .rm-links { display: flex; gap: 26px; align-items: center; }
 .rm-links button { background: none; border: 0; padding: 4px 0; color: #EAD9C6; font-size: 13px; font-weight: 550; cursor: pointer; transition: color .2s; }
 .rm-links button:hover { color: #EBC49A; }
@@ -1156,7 +1157,7 @@ table.data td.num { text-align: right; }
 .rm-footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 36px; }
 .rm-footer h3 { color: #fff; font-family: var(--display); font-size: 19px; margin: 0 0 12px; }
 .rm-footer p, .rm-footer div { font-size: 13px; line-height: 1.8; }
-.rm-footer .brand-logo { height: 52px; margin-bottom: 16px; }
+.rm-footer .brand-logo { height: 68px; margin-bottom: 18px; }
 .rm-footer a { color: #EBC49A; text-decoration: underline; text-underline-offset: 3px; }
 .rm-footer a:hover { color: #F5D7B0; }
 .rm-foot-link { display: inline-flex; align-items: center; min-height: 34px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 2px 0; text-align: left; }
@@ -1228,7 +1229,7 @@ table.data td.num { text-align: right; }
 .rm-login-photo { position: relative; background: url('/images/hostel.webp') center 30% / cover no-repeat #140B07; min-height: 320px; }
 .rm-login-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,15,31,.88) 8%, rgba(5,15,31,.25) 55%, rgba(5,15,31,.35)); }
 .rm-login-photo-in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 40px; }
-.rm-login-photo .brand-logo { height: 58px; }
+.rm-login-photo .brand-logo { height: 76px; }
 .rm-login-quote { color: #fff; max-width: 480px; }
 .rm-login-quote p { font-family: var(--display); font-style: italic; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.4; margin: 0 0 10px; }
 .rm-login-quote small { color: #D8C3AC; font-size: 12.5px; letter-spacing: .06em; }

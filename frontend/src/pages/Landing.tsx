@@ -163,7 +163,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
       <div className="rm-glow" ref={glowRef} aria-hidden="true" />
       <div className="rm-progress" aria-hidden="true" />
       <nav className="rm-nav">
-        <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={150} height={56} />
+        <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={144} height={54} />
         <div className="rm-links">
           <button type="button" onClick={() => scrollTo('about')}>About</button>
           <button type="button" onClick={() => scrollTo('campus')}>Campus Life</button>
@@ -337,7 +337,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
       <footer className="rm-footer" id="contact">
         <div className="rm-footer-grid">
           <div>
-            <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={180} height={67} loading="lazy" />
+            <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={182} height={68} loading="lazy" />
             Burhanpur, Madhya Pradesh, India<br />
             Student Entrance Analytics &amp; Forecasting System<br />
             Public area shows aggregated statistics only.

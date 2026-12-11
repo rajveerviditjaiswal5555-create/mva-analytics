@@ -28,7 +28,7 @@ export default function Login() {
     <div className="rm-login">
       <div className="rm-login-photo" aria-hidden="true">
         <div className="rm-login-photo-in">
-          <img className="brand-logo" src="/images/logo-white.webp" alt="" width={180} height={67} />
+          <img className="brand-logo" src="/images/logo-white.webp" alt="" width={203} height={76} />
           <div className="rm-login-quote">
             <p>“Education is not the filling of a pail, but the lighting of a fire.”</p>
             <small>MACRO VISION ACADEMY · BURHANPUR</small>
@@ -37,7 +37,7 @@ export default function Login() {
       </div>
       <div className="rm-login-side">
         <div className="rm-login-card">
-          <img className="brand-logo-lg" src="/images/logo-color.webp" alt="Macro Vision Academy" width={220} height={82} />
+          <img className="brand-logo-lg" src="/images/logo-color.webp" alt="Macro Vision Academy" width={192} height={72} />
           <h2>Administrator Sign In</h2>
           <p className="sub">Macro Vision Academy · Analytics Platform</p>
           {error && <div className="login-error">⚠ {error}</div>}

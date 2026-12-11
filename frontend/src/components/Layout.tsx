@@ -115,7 +115,7 @@ export default function Layout({ page, onNavigate, user, onLogout, isDemo, title
     <div className="app-shell or-mode">
       <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
-          <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={140} height={52} />
+          <img className="brand-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={118} height={44} />
         </div>
 
         <div className="sidebar-search">

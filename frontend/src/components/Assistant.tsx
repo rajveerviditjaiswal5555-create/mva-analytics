@@ -47,7 +47,7 @@ export default function Assistant() {
       {open && (
         <div className="assistant-panel" role="dialog" aria-label="AI Analytics Assistant">
           <div className="assistant-head">
-            <div className="assistant-avatar">✦</div>
+            <img className="assistant-logo" src="/images/logo-white.webp" alt="Macro Vision Academy" width={91} height={34} />
             <div>
               <strong>AI Analytics Assistant</strong>
               <span><i className="pulse-dot" style={{ marginRight: 6 }} />{available ? 'Online · grounded in your data' : 'Not configured'}</span>
