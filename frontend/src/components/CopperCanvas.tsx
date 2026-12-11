@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const COPPER = ['52,211,153', '14,159,110', '242,211,138', '45,191,143', '110,231,183']
+const COPPER = ['96,165,250', '37,99,235', '245,197,66', '59,130,246', '147,197,253']
 
 type Particle = { x: number; y: number; vx: number; vy: number; r: number; c: string; phase: number }
 

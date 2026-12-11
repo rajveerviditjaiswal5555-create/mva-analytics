@@ -144,7 +144,7 @@ function planetTexture(hex: number, seed: number) {
   return tex
 }
 
-const ACCENTS = [0x0E9F6E, 0x34D399, 0xF2D38A, 0xA3B18A, 0x2FBF8F, 0xe4572e, 0x5B8C6E, 0xEAD18A]
+const ACCENTS = [0x2563EB, 0x60A5FA, 0xF5C542, 0xFBBF24, 0x3B82F6, 0xe4572e, 0x4C6FFF, 0xFBBF24]
 const ORBITS = [
   { radius: 7.5, speed: 0.30, phase: 0.2 },
   { radius: 10.0, speed: -0.24, phase: 1.1 },
@@ -187,10 +187,10 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
     const key = new THREE.DirectionalLight(0xffffff, 2.4)
     key.position.set(5, 11, 10)
     scene.add(key)
-    const rimA = new THREE.DirectionalLight(0x34D399, 1.3)
+    const rimA = new THREE.DirectionalLight(0x60A5FA, 1.3)
     rimA.position.set(-9, 4, -6)
     scene.add(rimA)
-    const rimB = new THREE.DirectionalLight(0x34D399, 0.9)
+    const rimB = new THREE.DirectionalLight(0x60A5FA, 0.9)
     rimB.position.set(9, -4, -8)
     scene.add(rimB)
 

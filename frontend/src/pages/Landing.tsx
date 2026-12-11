@@ -64,6 +64,11 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
       em.appendChild(s)
       requestAnimationFrame(() => requestAnimationFrame(() => {
         s.style.opacity = '1'; s.style.transform = 'translateY(0)'
+        // Clear transform/transition afterwards: transformed inline-blocks break
+        // the parent's background-clip:text gradient in Chromium.
+        window.setTimeout(() => {
+          s.style.transition = 'none'; s.style.transform = ''; s.style.opacity = ''
+        }, 1700 + i * 50)
       }))
     })
   }, [])
@@ -104,6 +109,29 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // JavaScript spark burst when primary buttons are clicked.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as HTMLElement
+      if (!t.closest('.btn-gold, .btn-primary')) return
+      for (let i = 0; i < 10; i++) {
+        const s = document.createElement('span')
+        s.className = 'spark-particle'
+        const ang = (i / 10) * Math.PI * 2 + Math.random() * 0.4
+        const dist = 34 + Math.random() * 40
+        s.style.setProperty('--dx', `${Math.cos(ang) * dist}px`)
+        s.style.setProperty('--dy', `${Math.sin(ang) * dist}px`)
+        s.style.left = `${e.clientX}px`
+        s.style.top = `${e.clientY}px`
+        document.body.appendChild(s)
+        window.setTimeout(() => s.remove(), 750)
+      }
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
   }, [])
 
   // JavaScript tilt interaction on gallery cards (mouse-follow 3D).
@@ -278,7 +306,7 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
             <div className="rm-panel">
               <h3>Country-wise presence</h3>
               <p className="card-sub">Distribution across represented countries</p>
-              {orbit && <MiniBars data={orbit.top_countries} max={8} color="#34D399" />}
+              {orbit && <MiniBars data={orbit.top_countries} max={8} color="#60A5FA" />}
             </div>
           </div>
         </section>

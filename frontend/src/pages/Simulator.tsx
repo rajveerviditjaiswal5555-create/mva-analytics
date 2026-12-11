@@ -42,10 +42,10 @@ export default function Simulator() {
           <p className="card-sub">Enter a percentage change or choose a preset</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '16px 0' }}>
             <input type="range" min={-30} max={40} step={1} value={growth} onChange={e => setGrowth(Number(e.target.value))}
-              style={{ flex: 1, accentColor: growth >= 0 ? '#0E9F6E' : '#dc2626' }} />
+              style={{ flex: 1, accentColor: growth >= 0 ? '#2563EB' : '#dc2626' }} />
             <div style={{
               minWidth: 78, textAlign: 'center', padding: '9px 12px', borderRadius: 10, fontWeight: 700, fontSize: 18,
-              background: growth >= 0 ? '#D9F2E3' : '#fee2e2', color: growth >= 0 ? '#064E3B' : '#991b1b',
+              background: growth >= 0 ? '#DBEAFE' : '#fee2e2', color: growth >= 0 ? '#1E3A8A' : '#991b1b',
             }}>
               {growth >= 0 ? '+' : ''}{growth}%
             </div>

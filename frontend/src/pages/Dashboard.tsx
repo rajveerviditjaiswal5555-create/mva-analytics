@@ -97,13 +97,13 @@ export default function Dashboard() {
           <svg className="or-spark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="orSparkFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#34D399" stopOpacity=".42" />
+                <stop offset="0%" stopColor="#60A5FA" stopOpacity=".42" />
                 <stop offset="100%" stopColor="#7c5cff" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path className="or-spark-area" d={sparkArea} fill="url(#orSparkFill)" />
-            <path className="or-spark-line" d={sparkLine} fill="none" stroke="#34D399" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-            <circle className="or-spark-dot" cx={sparkLast.x} cy={sparkLast.y} r="2" fill="#fff" stroke="#34D399" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+            <path className="or-spark-line" d={sparkLine} fill="none" stroke="#60A5FA" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            <circle className="or-spark-dot" cx={sparkLast.x} cy={sparkLast.y} r="2" fill="#fff" stroke="#60A5FA" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="kh-foot">
             <span>{ov.yearly[0]?.year ?? '—'} → {ov.yearly.at(-1)?.year ?? '—'}</span>
@@ -115,7 +115,7 @@ export default function Dashboard() {
             color="#4f8cff" tint="rgba(79,140,255,.18)"
             foot={<span style={{ color: growthColor(ov.yoy_growth) }}>{ov.yoy_growth >= 0 ? '▲' : '▼'} {Math.abs(ov.yoy_growth)}% vs {ov.previous_year}</span>} index={1} />
           <KpiCard compact label="Year-over-year growth" value={ov.yoy_growth} icon={<Icon name="trend" size={13} />}
-            color={ov.yoy_growth >= 0 ? '#34d399' : '#fb7185'} tint={ov.yoy_growth >= 0 ? 'rgba(52,211,153,.16)' : 'rgba(251,113,133,.16)'}
+            color={ov.yoy_growth >= 0 ? '#60A5FA' : '#fb7185'} tint={ov.yoy_growth >= 0 ? 'rgba(96,165,250,.16)' : 'rgba(251,113,133,.16)'}
             decimals={1} suffix="%" foot={`${ov.previous_year_students.toLocaleString('en-IN')} → ${ov.current_year_students.toLocaleString('en-IN')}`} index={2} />
           <KpiCard compact label={`${fc.next_year ?? ov.current_year + 1} forecast`} value={fc.next_year_predicted ?? 0} icon={<Icon name="sparkles" size={13} />}
             color="#f0c75e" tint="rgba(240,199,94,.16)"
@@ -192,7 +192,7 @@ export default function Dashboard() {
         <div className="card reveal">
           <h3 className="card-title">Class Applied For</h3>
           <p className="card-sub">Students by class/grade</p>
-          <BarDistribution data={ov.class_distribution} horizontal height={210} color="#34D399" max={7} />
+          <BarDistribution data={ov.class_distribution} horizontal height={210} color="#60A5FA" max={7} />
         </div>
       </div>
 

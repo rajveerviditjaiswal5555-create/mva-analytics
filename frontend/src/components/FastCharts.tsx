@@ -34,12 +34,12 @@ export function MiniTrend({ data }: { data: YearPoint[] }) {
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="miniTrendFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#34D399" stopOpacity=".35" />
-            <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
+            <stop offset="0%" stopColor="#60A5FA" stopOpacity=".35" />
+            <stop offset="100%" stopColor="#60A5FA" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={area} fill="url(#miniTrendFill)" />
-        <path className="mini-trend-line" d={line} fill="none" stroke="#0E9F6E" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <path className="mini-trend-line" d={line} fill="none" stroke="#2563EB" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>
       <div className="mini-trend-years">
         {data.map(d => <span key={d.year}>{d.year}</span>)}

@@ -25,7 +25,7 @@ export function GrowthChart({ data, height = 290 }: { data: YearPoint[]; height?
             </linearGradient>
             <linearGradient id="growthLine" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="var(--chart-2)" />
-              <stop offset="100%" stopColor="#34D399" />
+              <stop offset="100%" stopColor="#60A5FA" />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 6" vertical={false} stroke="var(--line)" />

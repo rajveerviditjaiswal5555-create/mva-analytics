@@ -79,7 +79,7 @@ export default function Performance() {
             height={320}
             series={[
               { key: 'score', name: 'Avg entrance score', color: '#2563eb' },
-              { key: 'percentage', name: 'Avg percentage', color: '#c9a227' },
+              { key: 'percentage', name: 'Avg percentage', color: '#CA8A04' },
             ]}
             valueFormatter={v => String(Math.round(v))}
           />
@@ -94,7 +94,7 @@ export default function Performance() {
         </div>
         <div className="card">
           <h3 className="card-title">Referral Source</h3>
-          <BarDistribution data={report.source_performance.map(x => ({ name: x.source_referral, students: x.students, percentage: x.average_score }))} horizontal height={250} color="#0E9F6E" max={8} />
+          <BarDistribution data={report.source_performance.map(x => ({ name: x.source_referral, students: x.students, percentage: x.average_score }))} horizontal height={250} color="#2563EB" max={8} />
         </div>
       </div>
 
