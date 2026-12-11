@@ -85,8 +85,9 @@ function radialTexture() {
   c.width = c.height = 256
   const ctx = c.getContext('2d')!
   const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 128)
-  g.addColorStop(0, 'rgba(180,190,220,.28)')
-  g.addColorStop(0.3, 'rgba(110,100,180,.12)')
+  g.addColorStop(0, 'rgba(147,197,253,.32)')
+  g.addColorStop(0.3, 'rgba(37,99,235,.15)')
+  g.addColorStop(0.62, 'rgba(245,197,66,.07)')
   g.addColorStop(1, 'rgba(0,0,0,0)')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, 256, 256)
@@ -184,7 +185,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
     host.appendChild(renderer.domElement)
 
     scene.add(new THREE.AmbientLight(0xffffff, 1.2))
-    const key = new THREE.DirectionalLight(0xffffff, 2.4)
+    const key = new THREE.DirectionalLight(0xffffff, 2.9)
     key.position.set(5, 11, 10)
     scene.add(key)
     const rimA = new THREE.DirectionalLight(0x60A5FA, 1.3)
@@ -203,13 +204,13 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
 
     // Metallic core — chrome orbit ring, dark disc, official MVA crest.
     const shellGeo = new THREE.SphereGeometry(1.95, 48, 48)
-    const shellMat = new THREE.MeshPhysicalMaterial({ color: 0x141418, metalness: 0.9, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.15 })
+    const shellMat = new THREE.MeshPhysicalMaterial({ color: 0x0A1836, metalness: 0.85, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 })
     const shell = new THREE.Mesh(shellGeo, shellMat)
     system.add(shell)
     disposables.push(shellGeo, shellMat)
 
     const torusGeo = new THREE.TorusGeometry(2.12, 0.3, 20, 72)
-    const torusMat = new THREE.MeshPhysicalMaterial({ color: 0x1c1c22, metalness: 1, roughness: 0.14, clearcoat: 1 })
+    const torusMat = new THREE.MeshPhysicalMaterial({ color: 0x8A6A2F, metalness: 1, roughness: 0.3, clearcoat: 1 })
     const torus = new THREE.Mesh(torusGeo, torusMat)
     torus.position.z = 0.25
     system.add(torus)
@@ -223,7 +224,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
     disposables.push(torus2Geo)
 
     const discGeo = new THREE.CircleGeometry(1.68, 64)
-    const discMat = new THREE.MeshBasicMaterial({ color: 0x050506 })
+    const discMat = new THREE.MeshBasicMaterial({ color: 0x050E24 })
     const disc = new THREE.Mesh(discGeo, discMat)
     disc.position.z = 0.52
     system.add(disc)
@@ -234,8 +235,8 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
     logoTex.colorSpace = THREE.SRGBColorSpace
     const logoMat = new THREE.SpriteMaterial({ map: logoTex, transparent: true, depthTest: false })
     const logo = new THREE.Sprite(logoMat)
-    logo.scale.set(2.8, 3.35, 1)
-    logo.position.set(0, 0.15, 0.62)
+    logo.scale.set(5.9, 2.2, 1) // landscape logo (640x239) — correct aspect, grand centerpiece
+    logo.position.set(0, 0, 0.95)
     system.add(logo)
     disposables.push(logoTex, logoMat)
 
@@ -259,7 +260,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
       starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta)
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3))
-    const starMat = new THREE.PointsMaterial({ color: 0xa8a8b8, size: 0.12, map: dotTex, alphaTest: 0.02, transparent: true, opacity: 0.55, sizeAttenuation: true })
+    const starMat = new THREE.PointsMaterial({ color: 0xB9D2F2, size: 0.14, map: dotTex, alphaTest: 0.02, transparent: true, opacity: 0.65, sizeAttenuation: true })
     const stars = new THREE.Points(starGeo, starMat)
     scene.add(stars)
     disposables.push(starGeo, starMat)
@@ -272,7 +273,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
         points.push(new THREE.Vector3(Math.cos(a) * spec.radius, 0, Math.sin(a) * spec.radius))
       }
       const ringGeo = new THREE.BufferGeometry().setFromPoints(points)
-      const ringMat = new THREE.LineBasicMaterial({ color: 0x4a4a54, transparent: true, opacity: 0.42 })
+      const ringMat = new THREE.LineBasicMaterial({ color: 0x46689E, transparent: true, opacity: 0.5 })
       system.add(new THREE.LineLoop(ringGeo, ringMat))
       disposables.push(ringGeo, ringMat)
     })
@@ -290,11 +291,11 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
       system.add(pivot)
 
       // Colourful textured planet, back to the earlier MVA palette.
-      const badgeGeo = new THREE.SphereGeometry(0.39, 28, 28)
+      const badgeGeo = new THREE.SphereGeometry(0.54, 36, 36)
       const surfaceTex = planetTexture(ACCENTS[i % ACCENTS.length], i + 1)
       const badgeMat = new THREE.MeshStandardMaterial({
-        map: surfaceTex, color: 0xffffff, roughness: 0.72, metalness: 0.08,
-        emissive: accent.clone().multiplyScalar(0.08),
+        map: surfaceTex, color: 0xffffff, roughness: 0.42, metalness: 0.18,
+        emissive: accent.clone().multiplyScalar(0.16),
       })
       const badge = new THREE.Mesh(badgeGeo, badgeMat)
       badge.position.set(spec.radius, 0, 0)
@@ -303,15 +304,26 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
       disposables.push(badgeGeo, badgeMat, surfaceTex)
 
       // Soft coloured atmosphere so the planets glow against the dark canvas.
-      const atmMat = new THREE.SpriteMaterial({ map: dotTex, color: accent, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false })
+      const atmMat = new THREE.SpriteMaterial({ map: dotTex, color: accent, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false })
       const atm = new THREE.Sprite(atmMat)
-      atm.scale.set(1.35, 1.35, 1)
+      atm.scale.set(1.95, 1.95, 1)
       atm.position.z = -0.1
       badge.add(atm)
       disposables.push(atmMat)
 
+      // Saturn-style ring on every third planet for extra grandeur.
+      if (i % 3 === 0) {
+        const ringGeo = new THREE.TorusGeometry(0.86, 0.055, 10, 56)
+        const ringMat2 = new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.75 })
+        const ring = new THREE.Mesh(ringGeo, ringMat2)
+        ring.rotation.x = Math.PI / 2.35
+        ring.rotation.y = 0.4
+        badge.add(ring)
+        disposables.push(ringGeo, ringMat2)
+      }
+
       // Invisible hover proxy.
-      const pickGeo = new THREE.SphereGeometry(0.8, 12, 12)
+      const pickGeo = new THREE.SphereGeometry(1.05, 12, 12)
       const pickMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })
       const pick = new THREE.Mesh(pickGeo, pickMat)
       pick.userData.bodyIndex = bodies.length
@@ -320,8 +332,8 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
       disposables.push(pickGeo, pickMat)
 
       // Dotted constellation swarm around the node — the OpenRouter signature detail.
-      const count = 45 + (i % 4) * 18
-      const spread = 1.4 + (i % 3) * 0.5
+      const count = 60 + (i % 4) * 22
+      const spread = 1.7 + (i % 3) * 0.6
       const swarmPos = new Float32Array(count * 3)
       for (let j = 0; j < count; j++) {
         const a = Math.random() * Math.PI * 2
@@ -332,19 +344,19 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
       }
       const swarmGeo = new THREE.BufferGeometry()
       swarmGeo.setAttribute('position', new THREE.BufferAttribute(swarmPos, 3))
-      const swarmMat = new THREE.PointsMaterial({ color: 0xd4d4dc, size: 0.07, map: dotTex, alphaTest: 0.02, transparent: true, opacity: 0.62, sizeAttenuation: true })
+      const swarmMat = new THREE.PointsMaterial({ color: 0xE8EEF9, size: 0.085, map: dotTex, alphaTest: 0.02, transparent: true, opacity: 0.75, sizeAttenuation: true })
       const swarm = new THREE.Points(swarmGeo, swarmMat)
       badge.add(swarm)
       disposables.push(swarmGeo, swarmMat)
 
-      const fibers = fiberLines(swarmPos, new THREE.Color(0x8a8a98))
+      const fibers = fiberLines(swarmPos, accent)
       badge.add(fibers.lines)
       disposables.push(fibers.geo, fibers.mat)
 
       const fullSub = `${data.sub}${data.moons.length ? ` · ${data.moons.join(', ')}` : ''}`
       const label = textSprite(data.name, fullSub, '#ffffff')
-      label.scale.set(3.8, 1.28, 1)
-      label.position.set(0, 1.5, 0)
+      label.scale.set(4.3, 1.45, 1)
+      label.position.set(0, 1.85, 0)
       label.visible = false
       badge.add(label)
       disposables.push(label.material.map!, label.material)
@@ -360,10 +372,10 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
         moonPhases.push(phase)
         moonPivot.rotation.y = phase
         badge.add(moonPivot)
-        const orbitRadius = 0.9 + j * 0.3
+        const orbitRadius = 1.25 + j * 0.42
 
-        const mGeo = new THREE.SphereGeometry(0.14 + j * 0.03, 14, 14)
-        const mMat = new THREE.MeshBasicMaterial({ color: 0xffffff })
+        const mGeo = new THREE.SphereGeometry(0.2 + j * 0.05, 18, 18)
+        const mMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: accent.clone().multiplyScalar(0.35), roughness: 0.5, metalness: 0.1 })
         const moon = new THREE.Mesh(mGeo, mMat)
         moon.position.set(orbitRadius, 0, 0)
         moonPivot.add(moon)
@@ -374,7 +386,7 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
         const tetherGeo = new THREE.BufferGeometry().setFromPoints([
           new THREE.Vector3(0, 0, 0), new THREE.Vector3(orbitRadius, 0, 0),
         ])
-        const tetherMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.55 })
+        const tetherMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.7 })
         moonPivot.add(new THREE.Line(tetherGeo, tetherMat))
         disposables.push(tetherGeo, tetherMat)
       }
@@ -478,6 +490,8 @@ export default function OrbitScene3D({ onSelect, stats, orbitBodies }: Props) {
       shell.rotation.y = t * 0.08
       torus.rotation.z = t * 0.04
       glow.material.opacity = 0.72 + Math.sin(t * 0.8) * 0.08
+      const logoPulse = 1 + Math.sin(t * 1.3) * 0.035
+      logo.scale.set(5.9 * logoPulse, 2.2 * logoPulse, 1)
       stars.rotation.y = t * 0.004
 
       if (pointerDirty || dragging) {
