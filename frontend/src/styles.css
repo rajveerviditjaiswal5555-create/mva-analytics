@@ -1122,7 +1122,7 @@ table.data td.num { text-align: right; }
 .rm-nav-actions { display: flex; gap: 10px; align-items: center; }
 .rm-nav .btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; background: transparent; }
 .rm-nav .btn-ghost:hover { border-color: #F7DE8B; color: #F7DE8B; }
-.rm-hero { position: relative; min-height: 88vh; display: flex; align-items: center; background: url('/images/hero-campus.webp') center 38% / cover no-repeat #050E24; color: #fff; }
+.rm-hero { position: relative; min-height: 88vh; display: flex; align-items: center; background: url('/images/main-building.webp') center 38% / cover no-repeat #050E24; color: #fff; }
 .rm-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(5,14,36,.92) 25%, rgba(5,14,36,.62) 55%, rgba(5,14,36,.30) 82%), linear-gradient(0deg, rgba(5,14,36,.78), transparent 45%); }
 .copper-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .rm-card { transform-style: preserve-3d; will-change: transform; }
@@ -1187,7 +1187,7 @@ table.data td.num { text-align: right; }
 .rm-outlook-card .rm-o-label { color: #60A5FA; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .rm-outlook-card .rm-o-value { font-family: var(--display); font-size: 32px; font-weight: 700; color: var(--ink-900); margin: 8px 0 4px; }
 .rm-outlook-card .rm-o-sub { font-size: 10.5px; letter-spacing: .06em; color: var(--ink-400); text-transform: uppercase; }
-.rm-cta { position: relative; border-radius: 26px; overflow: hidden; padding: clamp(44px, 6vw, 72px) clamp(24px, 5vw, 64px); text-align: center; background: url('/images/building-front.webp') center / cover no-repeat #050E24; color: #fff; }
+.rm-cta { position: relative; border-radius: 26px; overflow: hidden; padding: clamp(44px, 6vw, 72px) clamp(24px, 5vw, 64px); text-align: center; background: url('/images/main-building.webp') center / cover no-repeat #050E24; color: #fff; }
 .rm-cta::after { content: ''; position: absolute; inset: -45%; background: conic-gradient(from 0deg, transparent 0deg, rgba(245,197,66,.16) 42deg, transparent 95deg, rgba(37,99,235,.18) 185deg, transparent 255deg); animation: ctaSpin 16s linear infinite; pointer-events: none; }
 @keyframes ctaSpin { to { transform: rotate(360deg); } }
 .rm-cta::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(5,14,36,.9), rgba(5,14,36,.62)); }
@@ -1269,7 +1269,7 @@ table.data td.num { text-align: right; }
 
 /* ============ LOGIN (rm-login) ============ */
 .rm-login { min-height: 100vh; display: grid; grid-template-columns: 1.15fr 1fr; }
-.rm-login-photo { position: relative; background: url('/images/hostel.webp') center 30% / cover no-repeat #050E24; min-height: 320px; }
+.rm-login-photo { position: relative; background: url('/images/main-building.webp') center 30% / cover no-repeat #050E24; min-height: 320px; }
 .rm-login-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,15,31,.88) 8%, rgba(5,15,31,.25) 55%, rgba(5,15,31,.35)); }
 .rm-login-photo-in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 40px; }
 .rm-login-photo .brand-logo { height: 76px; }

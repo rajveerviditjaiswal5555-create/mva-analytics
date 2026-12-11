@@ -16,11 +16,11 @@ const CHECKS = [
 
 const GALLERY = [
   { src: '/images/science-lab.webp', title: 'Science in Action', sub: 'Hands-on learning in our laboratories' },
-  { src: '/images/robotics.webp', title: 'Robotics & Innovation', sub: 'Building the future, one robot at a time' },
-  { src: '/images/art-class.webp', title: 'Art & Creativity', sub: 'Sketching and self-expression' },
-  { src: '/images/physics-lab.webp', title: 'Physics in Action', sub: 'Learning by doing, with our mentors' },
-  { src: '/images/building-front.webp', title: 'The Main Campus', sub: 'Burhanpur, Madhya Pradesh' },
-  { src: '/images/comp-lab.webp', title: 'Computer Labs', sub: 'Modern workstations for every learner' },
+  { src: '/images/robotics.webp', title: 'The Hostels', sub: 'Comfortable residential living on campus' },
+  { src: '/images/art-class.webp', title: 'Stage & Spirit', sub: 'Annual day performances' },
+  { src: '/images/physics-lab.webp', title: 'Festivals & Culture', sub: 'Garba nights under the lights' },
+  { src: '/images/main-building.webp', title: 'The Main Campus', sub: 'Burhanpur, Madhya Pradesh' },
+  { src: '/images/comp-lab.webp', title: 'Sport on the Field', sub: 'Football on our grounds' },
 ]
 
 export default function Landing({ onLogin }: { onLogin: () => void }) {
@@ -407,8 +407,8 @@ export default function Landing({ onLogin }: { onLogin: () => void }) {
         <section className="rm-section reveal" id="about">
           <div className="rm-about">
             <div className="rm-collage">
-              <img className="rm-img-main" src="/images/assembly.webp" alt="Macro Vision Academy students in assembly" loading="lazy" decoding="async" width={1000} height={563} />
-              <img className="rm-img-sub" src="/images/kids-running.webp" alt="Young students running and playing at Macro Vision Academy" loading="lazy" decoding="async" width={600} height={400} />
+              <img className="rm-img-main" src="/images/main-building.webp" alt="Macro Vision Academy main building" loading="lazy" decoding="async" width={1000} height={563} />
+              <img className="rm-img-sub" src="/images/kids-running.webp" alt="Macro Vision Academy campus grounds" loading="lazy" decoding="async" width={600} height={400} />
             </div>
             <div>
               <div className="rm-kicker">About the platform</div>
